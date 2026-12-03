@@ -188,31 +188,33 @@
 .c1s .brand-slot { height: 52px; display: flex; align-items: center; justify-content: center; flex: none; overflow: visible; }
 .c1s .brand-slot img { width: auto; height: auto; max-width: none; max-height: 44px; object-fit: contain; display: block; flex: none;
         filter: invert(1) grayscale(1); opacity: 0.5; }
-.c1s .brand-set .brand-slot:nth-child(1) img { width: 106px; }
-/* Mirage (slot 2): its logo file is mostly transparent padding (the
-   wordmark fills only about a quarter of the frame height), so the
-   shared 44px cap shrank it far below the others. Sized by eye from
-   the rendered row, not the file: at this box the wordmark renders
-   at the same height and weight as invideo and ElevenLabs beside
-   it. The extra box is transparent and the wordmark itself stays
-   inside the row band. */
-.c1s .brand-set .brand-slot:nth-child(2) img { width: 168px; max-height: 128px; }
-.c1s .brand-set .brand-slot:nth-child(3) img { width: 90px; }
-.c1s .brand-set .brand-slot:nth-child(4) img { width: 88px; }
-.c1s .brand-set .brand-slot:nth-child(5) img { width: 130px; }
-.c1s .brand-set .brand-slot:nth-child(6) img { width: 118px; }
-.c1s .brand-set .brand-slot:nth-child(7) img { width: 138px; }
+/* Brand slots sized by eye from a rendered strip of the whole row
+   at these CSS sizes with the invert and opacity treatment applied,
+   so every wordmark reads at the same visual height and weight.
+   The files differ wildly in transparent padding and letterform
+   weight, so equal boxes would not read equal: invideo and Mirage
+   need taller boxes because their wordmarks fill only part of the
+   frame, Epidemic Sound is a stacked two line lockup whose lines
+   sit a touch smaller by nature, and ElevenLabs is trimmed because
+   its thick tight letterforms read larger than its box suggests. */
+.c1s .brand-set .brand-slot:nth-child(1) img { width: 127px; max-height: 64px; }
+.c1s .brand-set .brand-slot:nth-child(2) img { width: 146px; max-height: 112px; }
+.c1s .brand-set .brand-slot:nth-child(3) img { width: 86px; }
+.c1s .brand-set .brand-slot:nth-child(4) img { width: 140px; }
+.c1s .brand-set .brand-slot:nth-child(5) img { width: 122px; }
+.c1s .brand-set .brand-slot:nth-child(6) img { width: 124px; }
+.c1s .brand-set .brand-slot:nth-child(7) img { width: 122px; }
 @media (max-width: 640px) {
 .c1s .brand-set { gap: 40px; padding-right: 40px; height: 46px; }
 .c1s .brand-slot { height: 46px; }
 .c1s .brand-track { animation-duration: 66s; }
-.c1s .brand-set .brand-slot:nth-child(1) img { width: 88px; }
-.c1s .brand-set .brand-slot:nth-child(2) img { width: 140px; max-height: 108px; }
-.c1s .brand-set .brand-slot:nth-child(3) img { width: 76px; }
-.c1s .brand-set .brand-slot:nth-child(4) img { width: 74px; }
-.c1s .brand-set .brand-slot:nth-child(5) img { width: 108px; }
-.c1s .brand-set .brand-slot:nth-child(6) img { width: 98px; }
-.c1s .brand-set .brand-slot:nth-child(7) img { width: 114px; }
+.c1s .brand-set .brand-slot:nth-child(1) img { width: 105px; max-height: 54px; }
+.c1s .brand-set .brand-slot:nth-child(2) img { width: 121px; max-height: 93px; }
+.c1s .brand-set .brand-slot:nth-child(3) img { width: 71px; }
+.c1s .brand-set .brand-slot:nth-child(4) img { width: 116px; }
+.c1s .brand-set .brand-slot:nth-child(5) img { width: 101px; }
+.c1s .brand-set .brand-slot:nth-child(6) img { width: 103px; }
+.c1s .brand-set .brand-slot:nth-child(7) img { width: 101px; }
 }
 
 /* Work: records in sleeves. The disc sits behind the sleeve and
@@ -330,16 +332,16 @@
         position: relative; will-change: transform;
         transform: translate3d(0, 0, 0); }
 .c1s .stack-shadow { position: absolute; left: 50%; top: 50%;
-        width: clamp(300px, 32vw, 420px); aspect-ratio: 3 / 4;
+        width: clamp(150px, 16vw, 210px); aspect-ratio: 3 / 4;
         border-radius: 18px; pointer-events: none;
         background: radial-gradient(120% 90% at 50% 42%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.07) 55%, transparent 78%);
         transform: translate(-50%, -46%) scale(0.92);
         filter: blur(6px); will-change: transform; }
-.c1s .stack { position: relative; width: clamp(300px, 32vw, 420px); height: auto; aspect-ratio: 3 / 4;
+.c1s .stack { position: relative; width: clamp(150px, 16vw, 210px); height: auto; aspect-ratio: 3 / 4;
         display: block; background: none; border: none; padding: 0; cursor: pointer; }
 @media (max-width: 860px) {
-.c1s .stack { width: min(400px, 84vw); }
-.c1s .stack-shadow { width: min(400px, 84vw); }
+.c1s .stack { width: min(200px, 42vw); }
+.c1s .stack-shadow { width: min(200px, 42vw); }
 }
 @media (prefers-reduced-motion: reduce) {
 .c1s .stack-zone { transform: none; }
@@ -353,9 +355,9 @@
 .c1s .stack-card img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
         user-select: none; -webkit-user-select: none; pointer-events: none; }
 .c1s .stack-hint { display: block; font-size: 12.5px; color: var(--ghost); margin-top: 14px; text-align: center; }
-.c1s .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line); }
+.c1s .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 56px; margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line); text-align: center; }
 @media (max-width: 700px) {
-.c1s .stats { grid-template-columns: repeat(2, 1fr); }
+.c1s .stats { gap: 16px 36px; }
 }
 .c1s .stat .big { font-size: 40px; font-weight: 400; letter-spacing: -0.028em; line-height: 1.05; }
 .c1s .stat .lab { font-size: 11px; color: var(--ghost); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 5px; }
@@ -364,7 +366,7 @@
 /* Toolkit: a clean row of tools, each app logo at its proper
    proportions (the /apps images are wide, 220 by 123) on top with
    the app name in smaller type underneath it. */
-.c1s .toolkit { display: flex; flex-wrap: wrap; gap: 26px 38px; font-size: 13.5px; font-weight: 400; letter-spacing: -0.01em; color: var(--body); line-height: 1.35; margin: 0; }
+.c1s .toolkit { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 38px; font-size: 13.5px; font-weight: 400; letter-spacing: -0.01em; color: var(--body); line-height: 1.35; margin: 0; }
 .c1s .toolkit b { font-weight: 500; }
 .c1s .toolkit .tool { display: inline-flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; }
 .c1s .toolkit .tool img { height: 42px; width: auto; max-width: 84px; object-fit: contain; display: block; }
