@@ -23,7 +23,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
       <div class="hero">
         <div class="wrap">
           <h1>cal1star editing</h1>
-          <p class="bio">calista suherman is a video editor (<a href="#about">140k+</a>), based in san francisco, who teaches editing through tutorials and templates. currently building <a href="#guide">editing 101</a>, a guide to learning capcut and davinci resolve from scratch.</p>
+          <p class="bio">calista suherman is a video editor (<a href="#about">140k+</a>), based in san francisco, who teaches editing through tutorials and templates.</p>
           <div class="index">
             <a class="row" href="#guide"><span class="num">[01]</span><span class="rowtitle roll">editing 101</span><span class="rowsub">the guide &middot; waitlist open</span></a>
             <a class="row" href="#worktogether"><span class="num">[02]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
