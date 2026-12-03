@@ -274,54 +274,92 @@ function initHome() {
           stack.addEventListener("click", function () { freezeUntil = performance.now() + 430; kick(); });
         })();
 
-        /* ---------- cat pal: Muse the cat, strolling the bottom edge ----------
+        /* ---------- cat pal: Muse the cat, roaming the whole screen ----------
            A small round beige cat (inline SVG in the markup, styles
-           and pose keyframes in home.css) who ambles along the bottom
-           of the screen at a slow 26px per second, then settles and
-           cycles through sitting, sleeping (the CSS floats his Zs)
-           and licking a paw, then walks on again, turning around at
-           either edge. This loop only writes his wrapper transform
-           and pose classes; every pose itself is a CSS animation, so
-           the cost is one tiny composited layer. He is decorative:
-           pointer events are off in CSS, and under reduced motion he
-           never sets out (CSS also keeps him parked off screen). */
+           and pose keyframes in home.css) who wanders the viewport.
+           He travels in straight lines between resting spots picked
+           around the edges of the screen: strolls along the floor,
+           pads up either side, and settles in corners, running his
+           sit, sleep (the CSS floats his Zs) and paw lick cycle
+           wherever he stops before wandering on. Because the spots
+           hug the perimeter he crosses the middle only in passing
+           and never parks on top of the words. He faces the way he
+           is heading whenever he moves sideways. This loop only
+           writes his wrapper transform and pose classes; every pose
+           itself is a CSS animation, so the cost is one tiny
+           composited layer. He is decorative: pointer events are
+           off in CSS, and under reduced motion he never sets out
+           (CSS also keeps him hidden). */
         (function initCatPal() {
           var cat = document.getElementById("catPal");
           if (!cat) { return; }
           if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-          var SPEED = 26;
-          var x = -110;
-          var dir = 1;
+          var SPEED = 55;
+          var x = -140;
+          var y = 0;
+          var tx = 0;
+          var ty = 0;
           var state = "walk";
           var stateUntil = 0;
           var last = performance.now();
           var settleCycle = ["sit", "sleep", "lick"];
           var settleIdx = 0;
+          function floorY() { return Math.max(0, window.innerHeight - cat.offsetHeight - 4); }
+          function maxX() { return Math.max(0, window.innerWidth - cat.offsetWidth); }
+          function pickTarget() {
+            var roll = Math.random();
+            var fy = floorY();
+            if (roll < 0.5) {
+              tx = Math.random() * maxX();
+              ty = fy;
+            } else if (roll < 0.75) {
+              tx = Math.random() < 0.5 ? 2 : Math.max(2, maxX() - 2);
+              ty = Math.random() * fy * 0.62;
+            } else {
+              tx = Math.random() * maxX();
+              ty = Math.random() < 0.5 ? 6 : Math.random() * fy * 0.25;
+            }
+          }
           function setState(next, now) {
             state = next;
             cat.classList.remove("is-walking", "is-sitting", "is-sleeping", "is-licking");
             if (next === "walk") {
               cat.classList.add("is-walking");
-              stateUntil = now + 8000 + Math.random() * 7000;
+              pickTarget();
+              stateUntil = now + 45000;
             } else {
               cat.classList.add(next === "sit" ? "is-sitting" : next === "sleep" ? "is-sleeping" : "is-licking");
               stateUntil = now + (next === "sleep" ? 7500 : 4800) + Math.random() * 2500;
             }
           }
+          function face(dx) {
+            if (dx < -0.5) { cat.classList.add("facing-left"); }
+            else if (dx > 0.5) { cat.classList.remove("facing-left"); }
+          }
           function frame(now) {
             var dt = Math.min(0.05, (now - last) / 1000);
             last = now;
             if (state === "walk") {
-              x += dir * SPEED * dt;
-              if (dir > 0 && x > window.innerWidth - 24) { dir = -1; cat.classList.add("facing-left"); }
-              else if (dir < 0 && x < -66) { dir = 1; cat.classList.remove("facing-left"); }
-              if (now >= stateUntil) { setState(settleCycle[settleIdx % settleCycle.length], now); settleIdx++; }
+              var dx = tx - x;
+              var dy = ty - y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              var step = SPEED * dt;
+              if (dist <= Math.max(2, step) || now >= stateUntil) {
+                x = tx; y = ty;
+                setState(settleCycle[settleIdx % settleCycle.length], now); settleIdx++;
+              } else {
+                x += dx / dist * step;
+                y += dy / dist * step;
+                face(dx);
+              }
             } else if (now >= stateUntil) {
               setState("walk", now);
             }
-            cat.style.transform = "translate3d(" + x.toFixed(1) + "px, 0, 0)";
+            cat.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0)";
             requestAnimationFrame(frame);
           }
+          y = floorY();
+          ty = y;
           setState("walk", last);
           requestAnimationFrame(frame);
         })();

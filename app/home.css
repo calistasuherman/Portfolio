@@ -485,16 +485,16 @@ html.reveal-on .c1s [data-reveal] { opacity: 1 !important; animation: none !impo
 }
 
 /* Cat pal: a small flat illustration cat who looks like Muse, the
-   round fat beige orange assistant cat. Fixed along the bottom
-   edge, pointer events off, tucked behind the mini player (z 90)
-   so he strolls behind it. HomeClient drives the walking and the
-   settle cycle by toggling the is-walking / is-sitting /
-   is-sleeping / is-licking classes and writing the horizontal
-   travel to this element's transform; the facing flip lives on the
-   svg so the floating Zs never mirror. He starts parked off screen
-   left, so with no script (or reduced motion, where HomeClient
-   steps aside) he simply never appears. */
-.c1s .cat-pal { position: fixed; left: 0; bottom: 4px; width: 92px; height: 74px; z-index: 80;
+   round fat beige orange assistant cat. Fixed to the viewport,
+   pointer events off, tucked behind the mini player (z 90) so he
+   passes behind it. HomeClient roams him all around the screen:
+   it toggles the is-walking / is-sitting / is-sleeping /
+   is-licking classes and writes his travel, both axes, to this
+   element's transform; the facing flip lives on the svg so the
+   floating Zs never mirror. He starts parked off screen left, so
+   with no script (or reduced motion, where HomeClient steps
+   aside) he simply never appears. */
+.c1s .cat-pal { position: fixed; left: 0; top: 0; width: 92px; height: 74px; z-index: 80;
         pointer-events: none; transform: translate3d(-140px, 0, 0); will-change: transform; }
 @media (max-width: 560px) {
 .c1s .cat-pal { width: 74px; height: 60px; }
