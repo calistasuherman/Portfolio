@@ -189,7 +189,12 @@
 .c1s .brand-slot img { width: auto; height: auto; max-width: none; max-height: 44px; object-fit: contain; display: block; flex: none;
         filter: invert(1) grayscale(1); opacity: 0.5; }
 .c1s .brand-set .brand-slot:nth-child(1) img { width: 106px; }
-.c1s .brand-set .brand-slot:nth-child(2) img { width: 112px; }
+/* Mirage (slot 2): its logo file is mostly transparent padding (the
+   wordmark fills only about a quarter of the frame height), so the
+   shared 44px cap shrank it far below the others. A taller box lets
+   the wordmark itself render at the same visual height as the row;
+   the extra is transparent and its content stays inside the row. */
+.c1s .brand-set .brand-slot:nth-child(2) img { width: 120px; max-height: 92px; }
 .c1s .brand-set .brand-slot:nth-child(3) img { width: 90px; }
 .c1s .brand-set .brand-slot:nth-child(4) img { width: 88px; }
 .c1s .brand-set .brand-slot:nth-child(5) img { width: 130px; }
@@ -200,7 +205,7 @@
 .c1s .brand-slot { height: 46px; }
 .c1s .brand-track { animation-duration: 66s; }
 .c1s .brand-set .brand-slot:nth-child(1) img { width: 88px; }
-.c1s .brand-set .brand-slot:nth-child(2) img { width: 94px; }
+.c1s .brand-set .brand-slot:nth-child(2) img { width: 100px; max-height: 78px; }
 .c1s .brand-set .brand-slot:nth-child(3) img { width: 76px; }
 .c1s .brand-set .brand-slot:nth-child(4) img { width: 74px; }
 .c1s .brand-set .brand-slot:nth-child(5) img { width: 108px; }
@@ -239,6 +244,7 @@
 .c1s .vlabel { width: 80px; height: 80px; border-radius: 50%; position: relative; z-index: 1;
         background: #ffffff;
         color: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center;
+        font-family: var(--font);
         font-size: 12px; font-weight: 600; letter-spacing: 0.01em; padding: 10px; line-height: 1.25;
         border: 1px solid rgba(0, 0, 0, 0.22);
         box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.35); }
@@ -498,7 +504,8 @@ html.reveal-on .c1s [data-reveal] { opacity: 1 !important; animation: none !impo
 .c1s .cat-svg .cat-tail, .c1s .cat-svg .cat-leg, .c1s .cat-svg .cat-eye { transform-box: fill-box; }
 .c1s .cat-svg .cat-body-g { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 50% 100%; }
 .c1s .cat-svg .cat-head { transition: transform 0.4s ease; transform-origin: 50% 90%; }
-.c1s .cat-svg .cat-eye { transition: transform 0.25s ease; transform-origin: center; }
+.c1s .cat-svg .cat-eye { transition: transform 0.25s ease, opacity 0.25s ease; transform-origin: center; }
+.c1s .cat-svg .cat-eye-closed { opacity: 0; transition: opacity 0.25s ease; }
 .c1s .cat-svg .cat-tail { transform-origin: 85% 15%; animation: c1sCatTail 3.4s ease-in-out infinite; }
 @keyframes c1sCatTail {
   0%, 100% { transform: rotate(0deg); }
@@ -521,7 +528,9 @@ html.reveal-on .c1s [data-reveal] { opacity: 1 !important; animation: none !impo
   0%, 100% { transform: scaleY(0.93) translateY(2px); }
   50% { transform: scaleY(0.97) translateY(1px); }
 }
-.c1s .cat-pal.is-sleeping .cat-eye, .c1s .cat-pal.is-licking .cat-eye { transform: scaleY(0.18); }
+.c1s .cat-pal.is-licking .cat-eye { transform: scaleY(0.18); }
+.c1s .cat-pal.is-sleeping .cat-eye { opacity: 0; }
+.c1s .cat-pal.is-sleeping .cat-eye-closed { opacity: 1; }
 .c1s .cat-pal.is-licking .cat-head { transform: rotate(5deg) translateY(3px); }
 .c1s .cat-pal.is-licking .cat-paw { transform-origin: 8% 50%; animation: c1sCatLick 1.1s ease-in-out infinite; }
 @keyframes c1sCatLick {
