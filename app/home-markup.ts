@@ -23,7 +23,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
       <div class="hero">
         <div class="wrap">
           <h1>cal1star editing</h1>
-          <p class="bio">calista suherman is a video editor (<a href="#about">140k</a>) based in san francisco who teaches editing through tutorials and templates. currently building <a href="#guide">editing 101</a>, a guide to learning capcut and davinci resolve from scratch.</p>
+          <p class="bio">calista suherman is a video editor</p>
           <div class="index">
             <a class="row" href="#guide"><span class="num">[01]</span><span class="rowtitle roll">editing 101</span><span class="rowsub">the guide &middot; waitlist open</span></a>
             <a class="row" href="#worktogether"><span class="num">[02]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
@@ -179,25 +179,26 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="video-editing" aria-label="Explore Video Editing" data-popup="Click to explore" data-reveal>
                   <span class="disc-wrap"><span class="disc"><span class="vlabel">video editing</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">video editing</span><span class="ssub">cal1star editing</span></span>
+                  <span class="sleeve"><span class="stitle">video editing</span></span>
                 </button>
                 <div class="vcount">20 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="videography" aria-label="Explore Videography" data-popup="Click to explore" data-reveal style="--reveal-delay: .1s">
                   <span class="disc-wrap"><span class="disc"><span class="vlabel">videography</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">videography</span><span class="ssub">cal1star editing</span></span>
+                  <span class="sleeve"><span class="stitle">videography</span></span>
                 </button>
                 <div class="vcount">14 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="partnerships" aria-label="Explore Partnerships" data-popup="Click to explore" data-reveal style="--reveal-delay: .2s">
                   <span class="disc-wrap"><span class="disc"><span class="vlabel">partnerships</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">partnerships</span><span class="ssub">cal1star editing</span></span>
+                  <span class="sleeve"><span class="stitle">partnerships</span></span>
                 </button>
                 <div class="vcount">4 videos</div>
               </div>
             </div>
+            <p class="vinyl-hint" data-reveal>hover to slide one out, click to explore</p>
           </div>
 
           <div id="workDetail" class="work-detail" hidden>
@@ -220,7 +221,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <p class="label" data-reveal>about</p>
           <div class="about-grid">
             <div>
-              <p class="meta" data-reveal>get to know me &nbsp;&middot;&nbsp; <span class="js-followers-milestone">140k+</span> on instagram &nbsp;&middot;&nbsp; san francisco, ca</p>
+              <p class="meta" data-reveal>get to know me</p>
               <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet. i make the edits first, then i teach them: every effect i post comes with a tutorial or a template, so you can learn the exact steps behind it. editing made easy is the whole idea.</p>
               <ul class="labels" data-reveal style="--reveal-delay: .16s">
                 <li>Content Creator</li>
@@ -240,11 +241,9 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
                   <span class="stack-card" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut3" alt="" draggable="false" /></span>
                 </button>
               </div>
-              <span class="stack-hint">calista at capcut world &middot; click to flip through</span>
             </div>
           </div>
           <div class="stats">
-            <div class="stat" data-reveal><div class="big js-followers-milestone">140k+</div><div class="lab">followers</div><div class="sub">on instagram</div></div>
             <div class="stat" data-reveal style="--reveal-delay: .06s"><div class="big">12.1m</div><div class="lab">reel views</div><div class="sub">last 30 days</div></div>
             <div class="stat" data-reveal style="--reveal-delay: .12s"><div class="big">1,266k</div><div class="lab">interactions</div><div class="sub">last 30 days</div></div>
             <div class="stat" data-reveal style="--reveal-delay: .18s"><div class="big">162k</div><div class="lab">profile visits</div><div class="sub">last 30 days</div></div>
@@ -256,7 +255,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
       <section id="toolkit">
         <div class="wrap">
           <p class="label" data-reveal>my toolkit</p>
-          <p class="toolkit" data-reveal style="--reveal-delay: .06s"><span class="tool"><img src="/apps/dr.png" alt="DaVinci Resolve app icon" /><b>davinci resolve</b></span><span class="sep">&middot;</span><span class="tool"><img src="/apps/cc.png" alt="CapCut app icon" />capcut</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/fcp.png" alt="Final Cut Pro app icon" />final cut pro</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/vs.png" alt="Video Star app icon" />video star</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/c.png" alt="Canva app icon" />canva</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/claude.png" alt="Claude app icon" />claude</span></p>
+          <p class="toolkit" data-reveal style="--reveal-delay: .06s"><span class="tool"><img src="/apps/dr.png" alt="DaVinci Resolve app icon" /><b>davinci resolve</b></span><span class="tool"><img src="/apps/cc.png" alt="CapCut app icon" />capcut</span><span class="tool"><img src="/apps/fcp.png" alt="Final Cut Pro app icon" />final cut pro</span><span class="tool"><img src="/apps/vs.png" alt="Video Star app icon" />video star</span><span class="tool"><img src="/apps/c.png" alt="Canva app icon" />canva</span><span class="tool"><img src="/apps/claude.png" alt="Claude app icon" />claude</span></p>
         </div>
       </section>
 

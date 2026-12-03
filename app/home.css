@@ -211,9 +211,9 @@
 /* Work: records in sleeves. The disc sits behind the sleeve and
    slides partway out to the right on hover; the button keeps
    HomeClient's .vinyl click contract (data-cat opens the gallery).
-   The disc itself is dressed as a vintage LP: fine grooves with a
-   warm light sheen across them, a soft rim shade for depth, and a
-   burnt orange retro centre label with a cream ring. */
+   The disc matches the site: a clean black disc with fine subtle
+   grooves, a neutral light sheen across them, a soft rim shade for
+   depth, and a plain white centre label with a thin rule ring. */
 .c1s .pick { font-size: 30px; font-weight: 400; letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 10px; }
 .c1s .work-sub { color: var(--faint); font-size: 15.5px; margin: 0 0 30px; max-width: 52ch; }
 .c1s .vinyls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; justify-items: center; padding-right: 56px; }
@@ -233,22 +233,25 @@
         display: flex; align-items: center; justify-content: center;
         animation: c1sSpin 16s linear infinite; will-change: transform; }
 .c1s .disc-wrap .disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-        background: conic-gradient(from 215deg, transparent 0deg, rgba(255, 244, 214, 0.13) 16deg, transparent 44deg, transparent 168deg, rgba(255, 244, 214, 0.09) 196deg, transparent 228deg, transparent 360deg); }
+        background: conic-gradient(from 215deg, transparent 0deg, rgba(255, 255, 255, 0.10) 16deg, transparent 44deg, transparent 168deg, rgba(255, 255, 255, 0.07) 196deg, transparent 228deg, transparent 360deg); }
 .c1s .disc-wrap .disc::after { content: ""; position: absolute; inset: 0; border: none; border-radius: 50%; pointer-events: none;
         background: radial-gradient(circle at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.26) 82%, rgba(0, 0, 0, 0.48) 100%); }
 .c1s .vlabel { width: 80px; height: 80px; border-radius: 50%; position: relative; z-index: 1;
-        background: radial-gradient(circle at 50% 38%, #f6b352 0%, #ec8438 52%, #d86424 82%, #c2531d 100%);
-        color: #401f08; display: flex; align-items: center; justify-content: center; text-align: center;
+        background: #ffffff;
+        color: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center;
         font-size: 12px; font-weight: 600; letter-spacing: 0.01em; padding: 10px; line-height: 1.25;
-        border: 1px solid rgba(84, 36, 8, 0.45);
-        box-shadow: inset 0 0 0 3px rgba(255, 226, 178, 0.50), inset 0 0 0 5px rgba(120, 52, 14, 0.35), inset 0 2px 5px rgba(255, 240, 200, 0.55), inset 0 -6px 12px rgba(96, 38, 6, 0.45), 0 1px 4px rgba(0, 0, 0, 0.35); }
-.c1s .vhole { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #f3ead8; border: 1px solid rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.30); z-index: 2; }
+        border: 1px solid rgba(0, 0, 0, 0.22);
+        box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.35); }
+.c1s .vhole { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.30); z-index: 2; }
 .c1s .sleeve { position: absolute; inset: 0; z-index: 2; border-radius: 8px; background: #131313; color: #ffffff;
         display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; text-align: left;
-        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.20); }
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.20);
+        transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.3, 1); }
+.c1s .record:hover .sleeve, .c1s .record:focus-visible .sleeve { transform: translateX(-10px); }
 .c1s .stitle { display: block; font-size: 19px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; }
 .c1s .ssub { display: block; font-size: 11.5px; color: #9a9a9a; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
 .c1s .vcount { margin-top: 13px; font-size: 13.5px; color: var(--faint); }
+.c1s .vinyl-hint { margin: 22px 0 0; font-size: 12.5px; color: var(--ghost); letter-spacing: 0.02em; text-align: center; }
 
 /* Work detail and galleries (classes built by HomeClient). */
 .c1s .work-back { background: none; border: none; color: var(--faint); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; padding: 10px 4px; min-height: 44px; }
@@ -343,7 +346,7 @@
 .c1s .stack-card img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
         user-select: none; -webkit-user-select: none; pointer-events: none; }
 .c1s .stack-hint { display: block; font-size: 12.5px; color: var(--ghost); margin-top: 14px; text-align: center; }
-.c1s .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line); }
+.c1s .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line); }
 @media (max-width: 700px) {
 .c1s .stats { grid-template-columns: repeat(2, 1fr); }
 }
@@ -351,14 +354,13 @@
 .c1s .stat .lab { font-size: 11px; color: var(--ghost); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 5px; }
 .c1s .stat .sub { font-size: 12.5px; color: var(--ghost); margin-top: 2px; }
 
-/* Toolkit: one quiet line, first tool in medium, each tool with
-   its app logo icon beside the name (icons restored from the old
-   design, served from /apps in public). */
-.c1s .toolkit { font-size: 19px; font-weight: 400; letter-spacing: -0.012em; color: var(--body); line-height: 1.6; margin: 0; }
+/* Toolkit: a clean row of tools, each app logo at its proper
+   proportions (the /apps images are wide, 220 by 123) on top with
+   the app name in smaller type underneath it. */
+.c1s .toolkit { display: flex; flex-wrap: wrap; gap: 26px 38px; font-size: 13.5px; font-weight: 400; letter-spacing: -0.01em; color: var(--body); line-height: 1.35; margin: 0; }
 .c1s .toolkit b { font-weight: 500; }
-.c1s .toolkit .sep { color: #c4c4c4; margin: 0 8px; }
-.c1s .toolkit .tool { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; white-space: nowrap; }
-.c1s .toolkit .tool img { width: 21px; height: 21px; border-radius: 6px; display: block; }
+.c1s .toolkit .tool { display: inline-flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; }
+.c1s .toolkit .tool img { height: 42px; width: auto; max-width: 84px; object-fit: contain; display: block; }
 
 /* Guide and waitlist */
 .c1s .guide-title { font-size: 64px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
