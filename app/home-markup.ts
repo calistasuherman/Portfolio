@@ -242,11 +242,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
               </div>
             </div>
           </div>
-          <div class="stats">
-            <div class="stat" data-reveal style="--reveal-delay: .06s"><div class="big">12.1m</div><div class="lab">reel views</div><div class="sub">last 30 days</div></div>
-            <div class="stat" data-reveal style="--reveal-delay: .12s"><div class="big">1,266k</div><div class="lab">interactions</div><div class="sub">last 30 days</div></div>
-            <div class="stat" data-reveal style="--reveal-delay: .18s"><div class="big">162k</div><div class="lab">profile visits</div><div class="sub">last 30 days</div></div>
-          </div>
         </div>
       </section>
 
