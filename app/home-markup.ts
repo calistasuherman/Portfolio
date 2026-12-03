@@ -1,11 +1,15 @@
-// Homepage markup, ported one to one from the approved rebrand preview.
+// Homepage markup for the Neue Haas inspired redesign (Inter Tight,
+// white, lowercase), ported from the approved preview at
+// ~/workspace/mockups/cal1star-neue-full-preview.html.
 // Rendered by app/page.tsx and wired up by app/components/HomeClient.tsx.
+// Every id, class and data attribute HomeClient looks up is preserved.
 
 export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
     <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-    <!-- Scroll moving background stage: fixed behind the content, its
-         single grid layer and travelling glow are transform driven by
-         the scroll script at the end of the body. Purely decorative. -->
+    <!-- Scroll moving background stage: fixed behind the content, a
+         subtle grid layer plus a soft glow that travels at a quarter
+         of the scroll speed (driven by the small script in page.tsx).
+         Purely decorative. -->
     <div class="bg-stage" aria-hidden="true">
       <div class="bg-grid-layer"></div>
       <div class="bg-glow-travel"></div>
@@ -13,24 +17,34 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
 
     <header class="nav">
       <div class="wrap nav-inner">
-        <a class="wordmark" href="#top" aria-label="Cal1star Editing, home" data-popup="Back to top" data-popup-pos="bottom"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="Cal1star Editing" /></a>
+        <a class="wordmark" href="#top" aria-label="Cal1star Editing, home" data-popup="Back to top" data-popup-pos="bottom"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="" /><span>cal1star editing</span></a>
         <nav class="links" aria-label="Site">
-          <a href="#top" data-popup="Home" data-popup-pos="bottom">Home</a>
-          <a href="#about" data-popup="About me" data-popup-pos="bottom">About</a>
-          <a href="#work" data-popup="Pick a record" data-popup-pos="bottom">My Work</a>
-          <a href="#course" data-popup="Editing 101" data-popup-pos="bottom">Guide</a>
+          <a class="roll" href="#top" data-popup="Home" data-popup-pos="bottom">home</a>
+          <a class="roll" href="#about" data-popup="About me" data-popup-pos="bottom">about</a>
+          <a class="roll" href="#work" data-popup="Pick a record" data-popup-pos="bottom">work</a>
+          <a class="roll" href="#course" data-popup="Editing 101" data-popup-pos="bottom">guide</a>
+          <a class="roll" href="#contact" data-popup="Say hi" data-popup-pos="bottom">contact</a>
         </nav>
       </div>
     </header>
 
     <main id="top">
-      <!-- HERO + MUSIC -->
+      <!-- HERO -->
       <div class="hero">
-        <!-- Hero wall: ALL of Calista's videos, not just the old 3 local
-             clips: the full My Work catalog (20 Video Editing, 14
-             Videography, 4 Partnerships) mixed across three rows,
-             each row duplicated once for the seamless loop, streaming
-             from the live site's media address like the galleries. -->
+        <div class="wrap">
+          <h1>cal1star editing</h1>
+          <p class="bio">calista suherman is a video editor (<a href="#about">130k</a>) who teaches editing through tutorials and templates. prev. partnerships with <a href="#worktogether">capcut</a>, <a href="#worktogether">insta360</a> and <a href="#worktogether">epidemic sound</a>. currently building <a href="#guide">editing 101</a>, a guide to learning capcut and davinci resolve from scratch.</p>
+          <div class="index">
+            <a class="row" href="#tutorials"><span class="num">[01]</span><span class="rowtitle roll">tutorials &amp; templates</span><span class="rowsub">tutorials, templates &amp; bundles</span></a>
+            <a class="row" href="#guide"><span class="num">[02]</span><span class="rowtitle roll">editing 101</span><span class="rowsub">the guide &middot; waitlist open</span></a>
+            <a class="row" href="#worktogether"><span class="num">[03]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
+            <a class="row" href="#worktogether"><span class="num">[04]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
+          </div>
+        </div>
+        <!-- Video wall: two rows of her own videos drifting in opposite
+             directions, each row's set duplicated once for the seamless
+             loop, streaming from the site's media address and lazy
+             attached by HomeClient like the work galleries. -->
         <div class="hero-video-wall" aria-hidden="true">
           <div class="hero-row hero-row--right">
             <div class="hero-row-track">
@@ -43,11 +57,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
                 <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema2.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve12.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar5.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema3.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve11.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/yt/invideocollab.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve10.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema4.mp4" tabindex="-1"></video>
               </div>
               <div class="hero-row-set">
                 <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve15.mp4" tabindex="-1"></video>
@@ -58,97 +67,38 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
                 <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema2.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve12.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar5.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema3.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve11.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/yt/invideocollab.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve10.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema4.mp4" tabindex="-1"></video>
               </div>
             </div>
           </div>
           <div class="hero-row hero-row--left">
             <div class="hero-row-track">
               <div class="hero-row-set">
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve9.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar1.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve11.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema4.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve10.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema5.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve6.mov" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/yt/captions2collab.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve7.mov" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve9.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema6.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve8.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar4.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema7.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve5.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/yt/invideotutorial.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve4.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema8.mp4" tabindex="-1"></video>
               </div>
               <div class="hero-row-set">
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve9.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar1.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve11.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema4.mp4" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve10.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema5.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve6.mov" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/yt/captions2collab.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve7.mov" tabindex="-1"></video>
+                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve9.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema6.mp4" tabindex="-1"></video>
                 <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve8.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar4.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema7.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve5.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/yt/invideotutorial.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve4.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema8.mp4" tabindex="-1"></video>
               </div>
             </div>
           </div>
-          <div class="hero-row hero-row--right">
-            <div class="hero-row-track">
-              <div class="hero-row-set">
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve3.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema9.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve2.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar3.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema10.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve1.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar2.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema11.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar1.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema12.MP4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema13.MOV" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema14.mp4" tabindex="-1"></video>
-              </div>
-              <div class="hero-row-set">
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve3.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema9.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve2.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar3.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema10.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/ve1.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar2.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema11.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/ve/VideoStar1.mp4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema12.MP4" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema13.MOV" tabindex="-1"></video>
-                <video autoplay muted loop playsinline preload="none" data-src="/media/cinema/cinema14.mp4" tabindex="-1"></video>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="wrap hero-grid">
-          <div>
-            <p class="label">Est. 2026</p>
-            <h1><img class="hero-logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cal" alt="Cal1star Editing" /></h1>
-            <p class="tagline">Editing made easy.</p>
-            <div class="btn-row">
-              <a class="btn btn-outline" href="#work" data-popup="See the records">Explore my work</a>
-              <a class="btn btn-solid" href="#contact" data-popup="Say hi">Work with me</a>
-            </div>
-          </div>
-
         </div>
       </div>
 
-      <!-- MINI PLAYER: Liquid Glass, fixed to bottom left corner -->
+      <!-- MINI PLAYER: fixed to bottom left corner, wired by HomeClient
+           to the shared GlobalUI audio singleton. Markup unchanged. -->
       <div class="player" id="miniPlayer" aria-label="Music player">
         <div class="player-top">
           <div class="disc" id="disc" aria-hidden="true">
@@ -182,47 +132,10 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
         </div>
       </div>
 
-      <!-- STATS -->
-      <section class="stats" aria-label="Audience numbers">
-        <div class="wrap stats-row">
-          <div class="stat" data-reveal><b class="js-followers-milestone">100k+</b><span>Instagram</span></div>
-          <div class="stat" data-reveal style="--reveal-delay: .08s"><b>5.1M</b><span>Reel views</span></div>
-          <div class="stat" data-reveal style="--reveal-delay: .16s"><b>62K</b><span>Profile visits</span></div>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section id="about">
-        <div class="wrap about-grid">
-          <div>
-            <p class="label" data-reveal>Get to know me</p>
-            <h2 data-reveal style="--reveal-delay: .06s"><span class="script" style="color: var(--ink); font-size: 1.35em; margin-right: 10px;">ABOUT</span>ME</h2>
-            <p class="meta-line" data-reveal style="--reveal-delay: .12s"><b>@cal1star</b> &nbsp;|&nbsp; <span class="js-followers-milestone">100k+</span> Instagram, 4K+ YouTube &nbsp;|&nbsp; <span class="location">San Francisco, CA</span></p>
-            <p class="about-copy" data-reveal style="--reveal-delay: .18s">Hi! I&rsquo;m Calista, your friendly neighborhood video editor, and I&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet.</p>
-            <ul class="labels" data-reveal style="--reveal-delay: .24s">
-              <li>Content Creator</li>
-              <li>World Traveler</li>
-              <li>Woman of God</li>
-              <li>Coffee Connoisseur</li>
-              <li>Gen Z (21 Y/O)</li>
-              <li>Fashion Lover</li>
-            </ul>
-          </div>
-          <div class="stack-zone">
-            <span class="stack-shadow" aria-hidden="true"></span>
-            <button class="stack" id="photoStack" type="button" aria-label="Flip through Calista photos">
-              <span class="stack-card"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut2" alt="Calista holding a CapCut sign inside the big frame at the CapCut World event" draggable="false" /></span>
-              <span class="stack-card" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut1" alt="" draggable="false" /></span>
-              <span class="stack-card" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut3" alt="" draggable="false" /></span>
-            </button>
-          </div>
-        </div>
-      </section>
-
       <!-- TRUSTED BY -->
-      <div class="trusted">
+      <section class="trusted">
         <div class="wrap">
-          <p class="label" data-reveal>Trusted by</p>
+          <p class="label" data-reveal>trusted by</p>
         </div>
         <div class="brand-marquee" data-reveal style="--reveal-delay: .1s" aria-label="Trusted by invideo, Mirage, Insta360, Epidemic Sound, Higgsfield, CapCut and ElevenLabs">
           <div class="brand-track">
@@ -264,102 +177,137 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- WORK: THE VINYLS -->
+      <!-- WORK: RECORDS IN SLEEVES -->
       <section id="work" class="work">
         <div class="wrap">
           <div id="vinylView">
-            <p class="label" data-reveal>My work</p>
-            <h2 data-reveal style="--reveal-delay: .06s">Pick a record</h2>
-            <p class="work-sub" data-reveal style="--reveal-delay: .12s">Three records, three sides of what I make. Click one to explore it.</p>
-            <div class="vinyl-row">
-              <button class="vinyl" type="button" data-cat="video-editing" aria-label="Explore Video Editing" data-popup="Click to explore" data-reveal>
-                <span class="vinyl-float">
-                  <span class="vinyl-disc" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#0a0a0a"/><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="68" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="48" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="29" style="fill: #ffffff"/><line x1="82" y1="91" x2="118" y2="91" stroke="rgba(255,255,255,0.30)" stroke-width="1"/><line x1="82" y1="102" x2="118" y2="102" stroke="rgba(255,255,255,0.30)" stroke-width="0.7"/><line x1="82" y1="112" x2="118" y2="112" stroke="rgba(255,255,255,0.30)" stroke-width="0.7"/><circle cx="100" cy="100" r="4.5" fill="#000000"/></svg></span>
-                  <span class="vinyl-sleeve">
-                    <img src="/vinyl-sleeve.png" alt="" aria-hidden="true" />
-                    <span class="sleeve-text">
-                      <span class="sleeve-idx">01</span>
-                      <span class="sleeve-name">Video Editing</span>
-                      <span class="sleeve-explore">Click to explore &darr;</span>
-                    </span>
-                  </span>
-                </span>
-              </button>
-              <button class="vinyl" type="button" data-cat="videography" aria-label="Explore Videography" data-popup="Click to explore" data-reveal style="--reveal-delay: .1s">
-                <span class="vinyl-float">
-                  <span class="vinyl-disc" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#0a0a0a"/><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="68" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="48" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="29" style="fill: #ffffff"/><line x1="82" y1="91" x2="118" y2="91" stroke="rgba(255,255,255,0.30)" stroke-width="1"/><line x1="82" y1="102" x2="118" y2="102" stroke="rgba(255,255,255,0.30)" stroke-width="0.7"/><line x1="82" y1="112" x2="118" y2="112" stroke="rgba(255,255,255,0.30)" stroke-width="0.7"/><circle cx="100" cy="100" r="4.5" fill="#000000"/></svg></span>
-                  <span class="vinyl-sleeve">
-                    <img src="/vinyl-sleeve.png" alt="" aria-hidden="true" />
-                    <span class="sleeve-text">
-                      <span class="sleeve-idx">02</span>
-                      <span class="sleeve-name">Videography</span>
-                      <span class="sleeve-explore">Click to explore &darr;</span>
-                    </span>
-                  </span>
-                </span>
-              </button>
-              <button class="vinyl" type="button" data-cat="partnerships" aria-label="Explore Partnerships" data-popup="Click to explore" data-reveal style="--reveal-delay: .2s">
-                <span class="vinyl-float">
-                  <span class="vinyl-disc" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#0a0a0a"/><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="68" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="48" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/><circle cx="100" cy="100" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><circle cx="100" cy="100" r="29" style="fill: #ffffff"/><line x1="82" y1="91" x2="118" y2="91" stroke="rgba(255,255,255,0.30)" stroke-width="1"/><line x1="82" y1="102" x2="118" y2="102" stroke="rgba(255,255,255,0.30)" stroke-width="0.7"/><line x1="82" y1="112" x2="118" y2="112" stroke="rgba(255,255,255,0.30)" stroke-width="0.7"/><circle cx="100" cy="100" r="4.5" fill="#000000"/></svg></span>
-                  <span class="vinyl-sleeve">
-                    <img src="/vinyl-sleeve.png" alt="" aria-hidden="true" />
-                    <span class="sleeve-text">
-                      <span class="sleeve-idx">03</span>
-                      <span class="sleeve-name">Partnerships</span>
-                      <span class="sleeve-explore">Click to explore &darr;</span>
-                    </span>
-                  </span>
-                </span>
-              </button>
+            <p class="label" data-reveal>my work</p>
+            <h2 class="pick" data-reveal style="--reveal-delay: .06s">pick a record</h2>
+            <p class="work-sub" data-reveal style="--reveal-delay: .12s">three records, three sides of what i make. hover to slide one out, click to explore it.</p>
+            <div class="vinyls">
+              <div class="vinyl-item">
+                <button class="vinyl record" type="button" data-cat="video-editing" aria-label="Explore Video Editing" data-popup="Click to explore" data-reveal>
+                  <span class="disc-wrap"><span class="disc"><span class="vlabel">video editing</span><span class="vhole"></span></span></span>
+                  <span class="sleeve"><span class="stitle">video editing</span><span class="ssub">cal1star editing</span></span>
+                </button>
+                <div class="vcount">20 videos</div>
+              </div>
+              <div class="vinyl-item">
+                <button class="vinyl record" type="button" data-cat="videography" aria-label="Explore Videography" data-popup="Click to explore" data-reveal style="--reveal-delay: .1s">
+                  <span class="disc-wrap"><span class="disc"><span class="vlabel">videography</span><span class="vhole"></span></span></span>
+                  <span class="sleeve"><span class="stitle">videography</span><span class="ssub">cal1star editing</span></span>
+                </button>
+                <div class="vcount">14 videos</div>
+              </div>
+              <div class="vinyl-item">
+                <button class="vinyl record" type="button" data-cat="partnerships" aria-label="Explore Partnerships" data-popup="Click to explore" data-reveal style="--reveal-delay: .2s">
+                  <span class="disc-wrap"><span class="disc"><span class="vlabel">partnerships</span><span class="vhole"></span></span></span>
+                  <span class="sleeve"><span class="stitle">partnerships</span><span class="ssub">cal1star editing</span></span>
+                </button>
+                <div class="vcount">4 videos</div>
+              </div>
             </div>
           </div>
 
           <div id="workDetail" class="work-detail" hidden>
-            <button class="work-back" id="workBack" type="button">&larr; Back to records</button>
+            <button class="work-back" id="workBack" type="button">&larr; back to records</button>
             <div class="work-detail-head" data-reveal>
               <p class="label" id="detailIdx">01 &middot; My work</p>
-              <h2 id="detailTitle">Video Editing</h2>
+              <h2 class="dtitle" id="detailTitle">Video Editing</h2>
               <p class="work-desc" id="detailDesc"></p>
               <p class="work-count" id="detailCount"></p>
             </div>
             <div class="work-grid" id="workGallery"></div>
-            <p class="work-note" data-reveal>Hover a frame to preview &middot; Click to watch</p>
+            <p class="work-note" data-reveal>hover a frame to preview &middot; click to watch</p>
           </div>
         </div>
       </section>
 
-      <!-- COURSE -->
-      <section class="course" id="course">
+      <!-- TUTORIALS & TEMPLATES -->
+      <section id="tutorials">
         <div class="wrap">
-          <p class="label" data-reveal>New &middot; A beginner guide by @cal1star</p>
-          <h2 style="margin: 0; --reveal-delay: .06s" data-reveal><img class="course-logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="editing101" alt="Editing 101: made easy" /></h2>
-          <p class="course-copy" data-reveal style="--reveal-delay: .12s">Editing changed my life, and I want to make it feel easy for you. I&rsquo;ll walk you through CapCut first, then DaVinci Resolve, then the fun stuff: the effects and transitions you see in my videos. No experience needed, just come as you are.</p>
-          <p class="course-copy" data-reveal style="--reveal-delay: .18s">Along with the guide, I will be offering limited spots for 1:1 editing support, plus a Discord community where we can learn and grow together.</p>
-          <img class="first-line-img" data-reveal style="--reveal-delay: .24s" src="/course/be-first-in-line.png" alt="Be first in line!" />
-          <form class="waitlist" id="waitlistForm" novalidate data-reveal style="--reveal-delay: .30s">
-            <label class="sr" for="waitlistEmail" style="position:absolute; left:-9999px;">Your email</label>
-            <input id="waitlistEmail" type="email" name="email" placeholder="Your email" autocomplete="email" required />
-            <button class="btn btn-light" type="submit">Join the waitlist &rarr;</button>
-          </form>
-          <p class="form-note" id="formNote" role="status"></p>
-          <p class="launch-line" data-reveal style="--reveal-delay: .36s">Launching <b>early January</b></p>
+          <p class="label" data-reveal>tutorials &amp; templates</p>
+          <div class="covers">
+            <div class="cover" data-reveal><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-tile" alt="Tile Mask Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">tile mask effect</span><span class="s">tutorial</span></div></div>
+            <div class="cover" data-reveal style="--reveal-delay: .06s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-collage" alt="Collage Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">collage effect</span><span class="s">tutorial</span></div></div>
+            <div class="cover" data-reveal style="--reveal-delay: .12s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-shine" alt="Logo Shine Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">logo shine effect</span><span class="s">tutorial</span></div></div>
+            <div class="cover" data-reveal><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-scramble" alt="Text Scramble tutorial cover" loading="lazy" /><div class="cap"><span class="t">text scramble</span><span class="s">tutorial</span></div></div>
+            <div class="cover" data-reveal style="--reveal-delay: .06s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-grid" alt="Grid Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">grid effect</span><span class="s">tutorial</span></div></div>
+            <div class="cover" data-reveal style="--reveal-delay: .12s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-bundle" alt="Master Template Bundle cover" loading="lazy" /><div class="cap"><span class="t">master template bundle</span><span class="s">bundle</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="wrap">
+          <p class="label" data-reveal>about</p>
+          <div class="about-grid">
+            <div>
+              <p class="meta" data-reveal>get to know me &nbsp;&middot;&nbsp; <span class="js-followers-milestone">130k+</span> on instagram &nbsp;&middot;&nbsp; san francisco, ca</p>
+              <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet. i make the edits first, then i teach them: every effect i post comes with a tutorial or a template, so you can learn the exact steps behind it. editing made easy is the whole idea.</p>
+              <ul class="labels" data-reveal style="--reveal-delay: .16s">
+                <li>Content Creator</li>
+                <li>World Traveler</li>
+                <li>Woman of God</li>
+                <li>Coffee Connoisseur</li>
+                <li>Gen Z (21 Y/O)</li>
+                <li>Fashion Lover</li>
+              </ul>
+            </div>
+            <div class="about-photo">
+              <div class="stack-zone">
+                <span class="stack-shadow" aria-hidden="true"></span>
+                <div class="stack" id="photoStack">
+                  <span class="stack-card"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="studio" alt="Calista in a white studio portrait" draggable="false" /></span>
+                </div>
+              </div>
+              <span class="stack-hint">calista, in the studio</span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat" data-reveal><div class="big js-followers-milestone">130k+</div><div class="lab">followers</div><div class="sub">on instagram</div></div>
+            <div class="stat" data-reveal style="--reveal-delay: .06s"><div class="big">12.1m</div><div class="lab">reel views</div><div class="sub">last 30 days</div></div>
+            <div class="stat" data-reveal style="--reveal-delay: .12s"><div class="big">1,266k</div><div class="lab">interactions</div><div class="sub">last 30 days</div></div>
+            <div class="stat" data-reveal style="--reveal-delay: .18s"><div class="big">162k</div><div class="lab">profile visits</div><div class="sub">last 30 days</div></div>
+          </div>
         </div>
       </section>
 
       <!-- TOOLKIT -->
       <section id="toolkit">
         <div class="wrap">
-          <p class="label" data-reveal>Behind the edits</p>
-          <h2 data-reveal style="--reveal-delay: .06s">My Toolkit</h2>
-          <div class="toolkit-grid">
-            <div class="tool" data-popup="In my toolkit" data-reveal><span class="tool-ico"><img src="/apps/dr.png" alt="DaVinci Resolve app icon" /></span><p>DaVinci Resolve</p></div>
-            <div class="tool" data-popup="In my toolkit" data-reveal style="--reveal-delay: .07s"><span class="tool-ico"><img src="/apps/fcp.png" alt="Final Cut Pro app icon" /></span><p>Final Cut Pro</p></div>
-            <div class="tool" data-popup="In my toolkit" data-reveal style="--reveal-delay: .14s"><span class="tool-ico"><img src="/apps/vs.png" alt="Video Star app icon" /></span><p>Video Star</p></div>
-            <div class="tool" data-popup="In my toolkit" data-reveal style="--reveal-delay: .21s"><span class="tool-ico"><img src="/apps/cc.png" alt="CapCut app icon" /></span><p>CapCut</p></div>
-            <div class="tool" data-popup="In my toolkit" data-reveal style="--reveal-delay: .28s"><span class="tool-ico"><img src="/apps/c.png" alt="Canva app icon" /></span><p>Canva</p></div>
-            <div class="tool" data-popup="In my toolkit" data-reveal style="--reveal-delay: .35s"><span class="tool-ico"><img src="/apps/claude.png" alt="Claude app icon" /></span><p>Claude</p></div>
+          <p class="label" data-reveal>my toolkit</p>
+          <p class="toolkit" data-reveal style="--reveal-delay: .06s"><b>davinci resolve</b><span class="sep">&middot;</span>capcut<span class="sep">&middot;</span>final cut pro<span class="sep">&middot;</span>video star<span class="sep">&middot;</span>canva<span class="sep">&middot;</span>claude</p>
+        </div>
+      </section>
+
+      <!-- GUIDE / WAITLIST -->
+      <section class="course" id="course">
+        <div class="wrap">
+          <p class="label" data-reveal>the guide</p>
+          <h2 class="guide-title" id="guide" data-reveal style="--reveal-delay: .06s">editing 101</h2>
+          <p class="guide-text" data-reveal style="--reveal-delay: .12s">Editing changed my life, and I want to make it feel easy for you. I&rsquo;ll walk you through CapCut first, then DaVinci Resolve, then the fun stuff: the effects and transitions you see in my videos. No experience needed, just come as you are.</p>
+          <p class="guide-text" data-reveal style="--reveal-delay: .18s">Along with the guide, I will be offering limited spots for 1:1 editing support, plus a Discord community where we can learn and grow together.</p>
+          <form class="waitlist" id="waitlistForm" novalidate data-reveal style="--reveal-delay: .24s">
+            <label class="sr" for="waitlistEmail" style="position:absolute; left:-9999px;">Your email</label>
+            <input id="waitlistEmail" type="email" name="email" placeholder="your email" autocomplete="email" required />
+            <button class="btn-submit roll" type="submit">join the waitlist</button>
+          </form>
+          <p class="form-note" id="formNote" role="status"></p>
+          <p class="launch-line" data-reveal style="--reveal-delay: .3s">launching early january</p>
+        </div>
+      </section>
+
+      <!-- WORK WITH ME -->
+      <section id="worktogether">
+        <div class="wrap">
+          <p class="label" data-reveal>work with me</p>
+          <div class="index">
+            <a class="row" href="#contact"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels, tutorials &amp; bundles</span></a>
+            <a class="row" href="#contact"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
           </div>
         </div>
       </section>
@@ -369,28 +317,12 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
     <!-- FOOTER / CONTACT -->
     <footer id="contact">
       <div class="wrap">
-        <div class="foot-grid">
-          <div data-reveal>
-            <img class="foot-logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cal" alt="Cal1star Editing" />
-            <p class="tagline">Let’s work together!<br /><a href="mailto:cal1starpartnerships@gmail.com">cal1starpartnerships@gmail.com</a></p>
-            <p class="foot-email">For tutorials or just to say hi, find me on Instagram at @cal1star</p>
-            <div class="btn-row" style="margin-top: 26px;">
-              <a class="btn btn-light" href="#course">Join the waitlist</a>
-              <a class="btn btn-outline" href="https://cal1starediting.gumroad.com" target="_blank" rel="noopener">Shop my templates</a>
-            </div>
-          </div>
-          <div class="foot-side" data-reveal style="--reveal-delay: .1s">
-            <ul class="foot-links">
-              <li><a href="#top">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#work">My Work</a></li>
-            </ul>
-          </div>
+        <img class="foot-logo" data-reveal src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cal" alt="Cal1star Editing" />
+        <div class="foot-row" data-reveal style="--reveal-delay: .08s">
+          <span>lets work together: <a href="mailto:cal1starpartnerships@gmail.com">cal1starpartnerships@gmail.com</a></span>
+          <span><a href="https://www.instagram.com/cal1star" target="_blank" rel="noopener">instagram @cal1star</a></span>
         </div>
-        <div class="foot-bottom" data-reveal style="--reveal-delay: .15s">
-          <span>&copy; 2026 CAL1STAR Editing</span>
-          <span>Psalm 46:5</span>
-        </div>
+        <p class="foot-verse" data-reveal style="--reveal-delay: .14s">&copy; 2026 cal1star editing &middot; psalm 46:5</p>
       </div>
     </footer>
 

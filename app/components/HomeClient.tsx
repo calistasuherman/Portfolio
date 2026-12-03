@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 import { useEffect } from "react";
-import { BRAND_CAPCUT, BRAND_ELEVENLABS, BRAND_HIGGSFIELD, CAL1STAR_LOGO, CAPCUT_WORLD_1, CAPCUT_WORLD_2, CAPCUT_WORLD_3, CE_LOGO, EDITING_101_CLEAN } from "../home-assets";
+import { BRAND_CAPCUT, BRAND_ELEVENLABS, BRAND_HIGGSFIELD, CAL1STAR_LOGO, CAPCUT_WORLD_1, CAPCUT_WORLD_2, CAPCUT_WORLD_3, CE_LOGO, COVER_COLLAGE, COVER_GRID, COVER_LOGO_SHINE, COVER_MASTER_BUNDLE, COVER_TEXT_SCRAMBLE, COVER_TILE_MASK, EDITING_101_CLEAN, STUDIO_PORTRAIT } from "../home-assets";
 import { getAudio, playSong, currentTrack } from "./GlobalUI";
 
 /* Homepage behaviours, ported from the approved preview's page script:
@@ -33,7 +33,10 @@ function initHome() {
           "ce": CE_LOGO, "cal": CAL1STAR_LOGO,
           "capcut1": CAPCUT_WORLD_1, "capcut2": CAPCUT_WORLD_2, "capcut3": CAPCUT_WORLD_3,
           "brand-higgsfield": BRAND_HIGGSFIELD, "brand-capcut": BRAND_CAPCUT, "brand-elevenlabs": BRAND_ELEVENLABS,
-          "editing101": EDITING_101_CLEAN
+          "editing101": EDITING_101_CLEAN,
+          "cover-tile": COVER_TILE_MASK, "cover-collage": COVER_COLLAGE, "cover-shine": COVER_LOGO_SHINE,
+          "cover-scramble": COVER_TEXT_SCRAMBLE, "cover-grid": COVER_GRID, "cover-bundle": COVER_MASTER_BUNDLE,
+          "studio": STUDIO_PORTRAIT
         };
         document.querySelectorAll("img[data-asset]").forEach(function (img) {
           var real = ASSET_SRC[img.getAttribute("data-asset")];
