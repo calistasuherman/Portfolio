@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 import { useEffect } from "react";
-import { BRAND_CAPCUT, BRAND_ELEVENLABS, BRAND_HIGGSFIELD, CAL1STAR_LOGO, CAPCUT_WORLD_1, CAPCUT_WORLD_2, CAPCUT_WORLD_3, CE_LOGO, COVER_COLLAGE, COVER_GRID, COVER_LOGO_SHINE, COVER_MASTER_BUNDLE, COVER_TEXT_SCRAMBLE, COVER_TILE_MASK, EDITING_101_CLEAN, STUDIO_PORTRAIT } from "../home-assets";
+import { BRAND_CAPCUT, BRAND_ELEVENLABS, BRAND_HIGGSFIELD, CAL1STAR_LOGO, CAPCUT_WORLD_1, CAPCUT_WORLD_2, CAPCUT_WORLD_3, CE_LOGO, COVER_COLLAGE, COVER_GRID, COVER_LOGO_SHINE, COVER_MASTER_BUNDLE, COVER_TEXT_SCRAMBLE, COVER_TILE_MASK, EDITING_101_CLEAN } from "../home-assets";
 import { getAudio, playSong, currentTrack } from "./GlobalUI";
 
 /* Homepage behaviours, ported from the approved preview's page script:
@@ -35,8 +35,7 @@ function initHome() {
           "brand-higgsfield": BRAND_HIGGSFIELD, "brand-capcut": BRAND_CAPCUT, "brand-elevenlabs": BRAND_ELEVENLABS,
           "editing101": EDITING_101_CLEAN,
           "cover-tile": COVER_TILE_MASK, "cover-collage": COVER_COLLAGE, "cover-shine": COVER_LOGO_SHINE,
-          "cover-scramble": COVER_TEXT_SCRAMBLE, "cover-grid": COVER_GRID, "cover-bundle": COVER_MASTER_BUNDLE,
-          "studio": STUDIO_PORTRAIT
+          "cover-scramble": COVER_TEXT_SCRAMBLE, "cover-grid": COVER_GRID, "cover-bundle": COVER_MASTER_BUNDLE
         };
         document.querySelectorAll("img[data-asset]").forEach(function (img) {
           var real = ASSET_SRC[img.getAttribute("data-asset")];
@@ -273,6 +272,58 @@ function initHome() {
           }, { passive: true });
           about.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); }, { passive: true });
           stack.addEventListener("click", function () { freezeUntil = performance.now() + 430; kick(); });
+        })();
+
+        /* ---------- cat pal: Muse the cat, strolling the bottom edge ----------
+           A small round beige cat (inline SVG in the markup, styles
+           and pose keyframes in home.css) who ambles along the bottom
+           of the screen at a slow 26px per second, then settles and
+           cycles through sitting, sleeping (the CSS floats his Zs)
+           and licking a paw, then walks on again, turning around at
+           either edge. This loop only writes his wrapper transform
+           and pose classes; every pose itself is a CSS animation, so
+           the cost is one tiny composited layer. He is decorative:
+           pointer events are off in CSS, and under reduced motion he
+           never sets out (CSS also keeps him parked off screen). */
+        (function initCatPal() {
+          var cat = document.getElementById("catPal");
+          if (!cat) { return; }
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+          var SPEED = 26;
+          var x = -110;
+          var dir = 1;
+          var state = "walk";
+          var stateUntil = 0;
+          var last = performance.now();
+          var settleCycle = ["sit", "sleep", "lick"];
+          var settleIdx = 0;
+          function setState(next, now) {
+            state = next;
+            cat.classList.remove("is-walking", "is-sitting", "is-sleeping", "is-licking");
+            if (next === "walk") {
+              cat.classList.add("is-walking");
+              stateUntil = now + 8000 + Math.random() * 7000;
+            } else {
+              cat.classList.add(next === "sit" ? "is-sitting" : next === "sleep" ? "is-sleeping" : "is-licking");
+              stateUntil = now + (next === "sleep" ? 7500 : 4800) + Math.random() * 2500;
+            }
+          }
+          function frame(now) {
+            var dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            if (state === "walk") {
+              x += dir * SPEED * dt;
+              if (dir > 0 && x > window.innerWidth - 24) { dir = -1; cat.classList.add("facing-left"); }
+              else if (dir < 0 && x < -66) { dir = 1; cat.classList.remove("facing-left"); }
+              if (now >= stateUntil) { setState(settleCycle[settleIdx % settleCycle.length], now); settleIdx++; }
+            } else if (now >= stateUntil) {
+              setState("walk", now);
+            }
+            cat.style.transform = "translate3d(" + x.toFixed(1) + "px, 0, 0)";
+            requestAnimationFrame(frame);
+          }
+          setState("walk", last);
+          requestAnimationFrame(frame);
         })();
 
         /* ---------- work: every video from the live site, restored ----------

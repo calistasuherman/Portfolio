@@ -6,15 +6,6 @@
 
 export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
     <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-    <!-- Scroll moving background stage: fixed behind the content, a
-         subtle grid layer plus a soft glow that travels at a quarter
-         of the scroll speed (driven by the small script in page.tsx).
-         Purely decorative. -->
-    <div class="bg-stage" aria-hidden="true">
-      <div class="bg-grid-layer"></div>
-      <div class="bg-glow-travel"></div>
-    </div>
-
     <header class="nav">
       <div class="wrap nav-inner">
         <a class="wordmark" href="#top" aria-label="Cal1star Editing, home" data-popup="Back to top" data-popup-pos="bottom"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="" /><span>cal1star editing</span></a>
@@ -22,7 +13,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <a class="roll" href="#top" data-popup="Home" data-popup-pos="bottom">home</a>
           <a class="roll" href="#about" data-popup="About me" data-popup-pos="bottom">about</a>
           <a class="roll" href="#work" data-popup="Pick a record" data-popup-pos="bottom">work</a>
-          <a class="roll" href="#course" data-popup="Editing 101" data-popup-pos="bottom">guide</a>
           <a class="roll" href="#contact" data-popup="Say hi" data-popup-pos="bottom">contact</a>
         </nav>
       </div>
@@ -33,12 +23,11 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
       <div class="hero">
         <div class="wrap">
           <h1>cal1star editing</h1>
-          <p class="bio">calista suherman is a video editor (<a href="#about">140k</a>) who teaches editing through tutorials and templates. prev. partnerships with <a href="#worktogether">capcut</a>, <a href="#worktogether">insta360</a> and <a href="#worktogether">epidemic sound</a>. currently building <a href="#guide">editing 101</a>, a guide to learning capcut and davinci resolve from scratch.</p>
+          <p class="bio">calista suherman is a video editor (<a href="#about">140k</a>) based in san francisco who teaches editing through tutorials and templates. currently building <a href="#guide">editing 101</a>, a guide to learning capcut and davinci resolve from scratch.</p>
           <div class="index">
-            <a class="row" href="#tutorials"><span class="num">[01]</span><span class="rowtitle roll">tutorials &amp; templates</span><span class="rowsub">tutorials, templates &amp; bundles</span></a>
-            <a class="row" href="#guide"><span class="num">[02]</span><span class="rowtitle roll">editing 101</span><span class="rowsub">the guide &middot; waitlist open</span></a>
-            <a class="row" href="#worktogether"><span class="num">[03]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
-            <a class="row" href="#worktogether"><span class="num">[04]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
+            <a class="row" href="#guide"><span class="num">[01]</span><span class="rowtitle roll">editing 101</span><span class="rowsub">the guide &middot; waitlist open</span></a>
+            <a class="row" href="#worktogether"><span class="num">[02]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
+            <a class="row" href="#worktogether"><span class="num">[03]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
           </div>
         </div>
         <!-- Video wall: two rows of her own videos drifting in opposite
@@ -225,21 +214,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
         </div>
       </section>
 
-      <!-- TUTORIALS & TEMPLATES -->
-      <section id="tutorials">
-        <div class="wrap">
-          <p class="label" data-reveal>tutorials &amp; templates</p>
-          <div class="covers">
-            <div class="cover" data-reveal><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-tile" alt="Tile Mask Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">tile mask effect</span><span class="s">tutorial</span></div></div>
-            <div class="cover" data-reveal style="--reveal-delay: .06s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-collage" alt="Collage Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">collage effect</span><span class="s">tutorial</span></div></div>
-            <div class="cover" data-reveal style="--reveal-delay: .12s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-shine" alt="Logo Shine Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">logo shine effect</span><span class="s">tutorial</span></div></div>
-            <div class="cover" data-reveal><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-scramble" alt="Text Scramble tutorial cover" loading="lazy" /><div class="cap"><span class="t">text scramble</span><span class="s">tutorial</span></div></div>
-            <div class="cover" data-reveal style="--reveal-delay: .06s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-grid" alt="Grid Effect tutorial cover" loading="lazy" /><div class="cap"><span class="t">grid effect</span><span class="s">tutorial</span></div></div>
-            <div class="cover" data-reveal style="--reveal-delay: .12s"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cover-bundle" alt="Master Template Bundle cover" loading="lazy" /><div class="cap"><span class="t">master template bundle</span><span class="s">bundle</span></div></div>
-          </div>
-        </div>
-      </section>
-
       <!-- ABOUT -->
       <section id="about">
         <div class="wrap">
@@ -260,11 +234,13 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
             <div class="about-photo">
               <div class="stack-zone">
                 <span class="stack-shadow" aria-hidden="true"></span>
-                <div class="stack" id="photoStack">
-                  <span class="stack-card"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="studio" alt="Calista in a white studio portrait" draggable="false" /></span>
-                </div>
+                <button class="stack" id="photoStack" type="button" aria-label="Flip through Calista photos" data-popup="Click to flip">
+                  <span class="stack-card"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut2" alt="Calista holding a CapCut sign inside the big frame at the CapCut World event" draggable="false" /></span>
+                  <span class="stack-card" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut1" alt="" draggable="false" /></span>
+                  <span class="stack-card" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut3" alt="" draggable="false" /></span>
+                </button>
               </div>
-              <span class="stack-hint">calista, in the studio</span>
+              <span class="stack-hint">calista at capcut world &middot; click to flip through</span>
             </div>
           </div>
           <div class="stats">
@@ -280,7 +256,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
       <section id="toolkit">
         <div class="wrap">
           <p class="label" data-reveal>my toolkit</p>
-          <p class="toolkit" data-reveal style="--reveal-delay: .06s"><b>davinci resolve</b><span class="sep">&middot;</span>capcut<span class="sep">&middot;</span>final cut pro<span class="sep">&middot;</span>video star<span class="sep">&middot;</span>canva<span class="sep">&middot;</span>claude</p>
+          <p class="toolkit" data-reveal style="--reveal-delay: .06s"><span class="tool"><img src="/apps/dr.png" alt="DaVinci Resolve app icon" /><b>davinci resolve</b></span><span class="sep">&middot;</span><span class="tool"><img src="/apps/cc.png" alt="CapCut app icon" />capcut</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/fcp.png" alt="Final Cut Pro app icon" />final cut pro</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/vs.png" alt="Video Star app icon" />video star</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/c.png" alt="Canva app icon" />canva</span><span class="sep">&middot;</span><span class="tool"><img src="/apps/claude.png" alt="Claude app icon" />claude</span></p>
         </div>
       </section>
 
@@ -325,6 +301,46 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
         <p class="foot-verse" data-reveal style="--reveal-delay: .14s">&copy; 2026 cal1star editing &middot; psalm 46:5</p>
       </div>
     </footer>
+
+    <!-- CAT PAL: a small animated cat who looks like Muse, Calista's
+         assistant. Pure inline SVG, no image files. HomeClient walks
+         him along the bottom edge and cycles him through sitting,
+         sleeping and paw licking; the styling and keyframes live in
+         home.css. Decorative only: aria hidden, pointer events off. -->
+    <div class="cat-pal" id="catPal" aria-hidden="true">
+      <span class="cat-z cat-z1">z</span>
+      <span class="cat-z cat-z2">z</span>
+      <span class="cat-z cat-z3">z</span>
+      <svg class="cat-svg" viewBox="0 0 120 96" fill="none" aria-hidden="true">
+        <ellipse cx="60" cy="90" rx="42" ry="5" fill="rgba(0, 0, 0, 0.10)" />
+        <path class="cat-tail" d="M22 74 C6 71 2 57 11 47" stroke="#d98e46" stroke-width="9" stroke-linecap="round" />
+        <g class="cat-body-g">
+          <ellipse cx="57" cy="65" rx="41" ry="27" fill="#eda95f" />
+          <ellipse cx="63" cy="75" rx="24" ry="14" fill="#f7e3c3" />
+          <path d="M30 50 q6 3 12 1" stroke="#d98e46" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M27 60 q6 3 12 1" stroke="#d98e46" stroke-width="3.5" stroke-linecap="round" />
+          <ellipse class="cat-leg leg-a" cx="38" cy="88" rx="9" ry="5" fill="#d98e46" />
+          <ellipse class="cat-leg leg-b" cx="72" cy="88" rx="9" ry="5" fill="#d98e46" />
+          <g class="cat-paw">
+            <ellipse cx="90" cy="83" rx="12" ry="6.5" fill="#eda95f" />
+            <path d="M95 79 v4 M100 80 v4" stroke="#d98e46" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+          <g class="cat-head">
+            <path d="M70 31 L66 11 L86 20 Z" fill="#eda95f" stroke="#eda95f" stroke-width="4" stroke-linejoin="round" />
+            <path d="M102 20 L107 9 L114 27 Z" fill="#eda95f" stroke="#eda95f" stroke-width="4" stroke-linejoin="round" />
+            <path d="M72 27 L70 17 L81 21 Z" fill="#f2a7a7" />
+            <path d="M104 21 L107 14 L111 25 Z" fill="#f2a7a7" />
+            <circle cx="89" cy="45" r="24" fill="#eda95f" />
+            <path d="M80 24 q3 4 7 4 M89 22 q3 4 7 4" stroke="#d98e46" stroke-width="3" stroke-linecap="round" />
+            <ellipse class="cat-eye" cx="80" cy="45" rx="2.4" ry="3.4" fill="#4a3220" />
+            <ellipse class="cat-eye" cx="98" cy="45" rx="2.4" ry="3.4" fill="#4a3220" />
+            <ellipse cx="89" cy="52" rx="3.2" ry="2.3" fill="#e88a8a" />
+            <path d="M89 54 q-1 3 -4.5 3 M89 54 q1 3 4.5 3" stroke="#4a3220" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M64 50 h-9 M65 56 l-8 2 M114 50 h9 M113 56 l8 2" stroke="#d9b98c" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </div>
 
     <dialog class="lightbox" id="lightbox" aria-label="Watch work piece">
       <video id="lbVideo" controls playsinline></video>

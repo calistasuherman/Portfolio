@@ -22,8 +22,7 @@ const GATE_SCRIPT =
    clipped window with two stacked copies; on hover the column rolls up
    with a small per letter stagger. Runs as a parser script right after
    the markup so the split is in place before HomeClient captures the
-   waitlist button's innerHTML (it restores that HTML after a submit).
-   The same script drives the background glow's slow scroll travel. */
+   waitlist button's innerHTML (it restores that HTML after a submit). */
 const ROLL_SCRIPT =
   "(function () { try { " +
   "document.querySelectorAll(\".roll\").forEach(function (el) { " +
@@ -39,13 +38,6 @@ const ROLL_SCRIPT =
   "var b = document.createElement(\"i\"); b.textContent = ch; " +
   "inner.appendChild(a); inner.appendChild(b); w.appendChild(inner); el.appendChild(w); " +
   "}); }); " +
-  "var glow = document.querySelector(\".bg-glow-travel\"); " +
-  "if (glow && !window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) { " +
-  "var tick = false; " +
-  "window.addEventListener(\"scroll\", function () { " +
-  "if (tick) { return; } tick = true; " +
-  "requestAnimationFrame(function () { glow.style.transform = \"translate3d(0,\" + (window.scrollY * 0.25) + \"px,0)\"; tick = false; }); " +
-  "}, { passive: true }); } " +
   "} catch (e) {} })();";
 
 export default function HomePage() {

@@ -1,17 +1,12 @@
-// Standalone waitlist page markup: the site's header, footer and
-// background stage plus the homepage Editing 101 (course) section,
-// extracted verbatim from app/home-markup.ts so this page looks exactly
-// like the waitlist section on the homepage. The only edits are link
-// targets: this page has no About or Work sections, so those links point
-// at the homepage sections, and the Course links point at this page's
-// own course section. Wired up by app/waitlist/WaitlistClient.tsx.
+// Standalone waitlist page markup: the site's header and footer plus
+// the homepage Editing 101 (course) section, extracted verbatim from
+// app/home-markup.ts so this page looks exactly like the waitlist
+// section on the homepage. The only edits are link targets: this page
+// has no About or Work sections, so those links point at the homepage
+// sections, and the Course links point at this page's own course
+// section. Wired up by app/waitlist/WaitlistClient.tsx.
 
-export const WAITLIST_HTML = `<div class="bg-stage" aria-hidden="true">
-      <div class="bg-grid-layer"></div>
-      <div class="bg-glow-travel"></div>
-    </div>
-
-    <header class="nav">
+export const WAITLIST_HTML = `<header class="nav">
       <div class="wrap nav-inner">
         <a class="wordmark" href="/" aria-label="Cal1star Editing, home" data-popup="Back to top" data-popup-pos="bottom"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="Cal1star Editing" /></a>
         <nav class="links" aria-label="Site">
