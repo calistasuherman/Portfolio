@@ -174,7 +174,10 @@
    inverted to dark and greyed to match the preview's grey wordmarks.
    Needs Calista's visual check once she sees it. */
 .c1s .trusted { overflow: hidden; overflow: clip; max-width: 100%; }
-.c1s .brand-marquee { overflow: hidden; overflow: clip; width: 100%; max-width: 100%; contain: paint; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); }
+.c1s .brand-marquee { overflow: hidden; overflow: clip; width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 34px; contain: paint; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); }
+@media (max-width: 700px) {
+.c1s .brand-marquee { padding: 0 20px; }
+}
 .c1s .brand-track { display: flex; width: max-content; will-change: transform; animation: c1sBrandScroll 82s linear infinite; }
 .c1s .brand-marquee:hover .brand-track { animation-play-state: paused; }
 @keyframes c1sBrandScroll {
@@ -396,7 +399,7 @@
 @media (max-width: 560px) {
 .c1s footer { padding-bottom: 150px; }
 }
-.c1s .foot-logo { width: 100%; max-width: 992px; height: auto; margin: 4px auto 24px; }
+.c1s .foot-logo { width: 300px; max-width: 70vw; height: auto; margin: 4px auto 24px; }
 .c1s .foot-row { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
 .c1s .foot-row a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .c1s .foot-verse { text-align: center; font-size: 12px; color: #9a9a9a; margin: 20px 0 0; }
