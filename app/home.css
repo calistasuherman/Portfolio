@@ -191,10 +191,12 @@
 .c1s .brand-set .brand-slot:nth-child(1) img { width: 106px; }
 /* Mirage (slot 2): its logo file is mostly transparent padding (the
    wordmark fills only about a quarter of the frame height), so the
-   shared 44px cap shrank it far below the others. A taller box lets
-   the wordmark itself render at the same visual height as the row;
-   the extra is transparent and its content stays inside the row. */
-.c1s .brand-set .brand-slot:nth-child(2) img { width: 120px; max-height: 92px; }
+   shared 44px cap shrank it far below the others. Sized by eye from
+   the rendered row, not the file: at this box the wordmark renders
+   at the same height and weight as invideo and ElevenLabs beside
+   it. The extra box is transparent and the wordmark itself stays
+   inside the row band. */
+.c1s .brand-set .brand-slot:nth-child(2) img { width: 168px; max-height: 128px; }
 .c1s .brand-set .brand-slot:nth-child(3) img { width: 90px; }
 .c1s .brand-set .brand-slot:nth-child(4) img { width: 88px; }
 .c1s .brand-set .brand-slot:nth-child(5) img { width: 130px; }
@@ -205,7 +207,7 @@
 .c1s .brand-slot { height: 46px; }
 .c1s .brand-track { animation-duration: 66s; }
 .c1s .brand-set .brand-slot:nth-child(1) img { width: 88px; }
-.c1s .brand-set .brand-slot:nth-child(2) img { width: 100px; max-height: 78px; }
+.c1s .brand-set .brand-slot:nth-child(2) img { width: 140px; max-height: 108px; }
 .c1s .brand-set .brand-slot:nth-child(3) img { width: 76px; }
 .c1s .brand-set .brand-slot:nth-child(4) img { width: 74px; }
 .c1s .brand-set .brand-slot:nth-child(5) img { width: 108px; }
@@ -257,7 +259,6 @@
 .c1s .stitle { display: block; font-size: 19px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; }
 .c1s .ssub { display: block; font-size: 11.5px; color: #9a9a9a; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
 .c1s .vcount { margin-top: 13px; font-size: 13.5px; color: var(--faint); }
-.c1s .vinyl-hint { margin: 22px 0 0; font-size: 12.5px; color: var(--ghost); letter-spacing: 0.02em; text-align: center; }
 
 /* Work detail and galleries (classes built by HomeClient). */
 .c1s .work-back { background: none; border: none; color: var(--faint); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; padding: 10px 4px; min-height: 44px; }

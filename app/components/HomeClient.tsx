@@ -447,7 +447,6 @@ function initHome() {
           watchBtn.setAttribute("data-src", item.src);
           watchBtn.setAttribute("data-tag", categoryTitle + " \u00B7 " + display);
           watchBtn.setAttribute("aria-label", "Watch " + display + " (" + categoryTitle + ")");
-          watchBtn.setAttribute("data-popup", "Click to watch");
           frame.appendChild(v); frame.appendChild(play); if (tag) { frame.appendChild(tag); } frame.appendChild(watchBtn);
           card.appendChild(frame);
           if (titled) {
