@@ -26,8 +26,8 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <p class="bio">calista suherman is a video editor (<a href="#about">140k+</a>), based in san francisco, who teaches editing through tutorials and templates.</p>
           <div class="index">
             <a class="row" href="#guide"><span class="num">[01]</span><span class="rowtitle roll">editing 101</span><span class="rowsub">the guide &middot; waitlist open</span></a>
-            <a class="row" href="#worktogether"><span class="num">[02]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
-            <a class="row" href="#worktogether"><span class="num">[03]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
+            <a class="row" href="#contact"><span class="num">[02]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
+            <a class="row" href="#contact"><span class="num">[03]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
           </div>
         </div>
         <!-- Video wall: two rows of her own videos drifting in opposite
@@ -270,17 +270,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
         </div>
       </section>
 
-      <!-- WORK WITH ME -->
-      <section id="worktogether">
-        <div class="wrap">
-          <p class="label" data-reveal>work with me</p>
-          <div class="index">
-            <a class="row" href="#contact"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels, tutorials &amp; bundles</span></a>
-            <a class="row" href="#contact"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
-          </div>
-        </div>
-      </section>
-
     </main>
 
     <!-- FOOTER / CONTACT -->
@@ -294,53 +283,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
         <p class="foot-verse" data-reveal style="--reveal-delay: .14s">&copy; 2026 cal1star editing &middot; psalm 46:5</p>
       </div>
     </footer>
-
-    <!-- CAT PAL: a small animated cat who looks like Muse, Calista's
-         assistant. Pure inline SVG, no image files. HomeClient walks
-         him along the bottom edge and cycles him through sitting,
-         sleeping and paw licking; the styling and keyframes live in
-         home.css. Decorative only: aria hidden, pointer events off. -->
-    <div class="cat-pal" id="catPal" aria-hidden="true">
-      <span class="cat-z cat-z1">z</span>
-      <span class="cat-z cat-z2">z</span>
-      <span class="cat-z cat-z3">z</span>
-      <svg class="cat-svg" viewBox="0 0 120 96" fill="none" aria-hidden="true">
-        <ellipse cx="60" cy="90" rx="46" ry="5" fill="rgba(0, 0, 0, 0.10)" />
-        <g class="cat-tail">
-          <path d="M22 74 C6 71 2 57 11 47" stroke="#d98e46" stroke-width="9" stroke-linecap="round" />
-          <path d="M1.5 64 q5 2 9.5 -0.5" stroke="#b96f2e" stroke-width="3.5" stroke-linecap="round" />
-          <path d="M3.5 54.5 q5 1 8.5 -1.5" stroke="#b96f2e" stroke-width="3.5" stroke-linecap="round" />
-        </g>
-        <g class="cat-body-g">
-          <ellipse cx="57" cy="66" rx="44" ry="29" fill="#eda95f" />
-          <ellipse cx="63" cy="76" rx="26" ry="15" fill="#f7e3c3" />
-          <path d="M30 50 q6 3 12 1" stroke="#d98e46" stroke-width="3.5" stroke-linecap="round" />
-          <path d="M27 60 q6 3 12 1" stroke="#d98e46" stroke-width="3.5" stroke-linecap="round" />
-          <ellipse class="cat-leg leg-a" cx="38" cy="88" rx="9" ry="5" fill="#d98e46" />
-          <ellipse class="cat-leg leg-b" cx="72" cy="88" rx="9" ry="5" fill="#d98e46" />
-          <g class="cat-paw">
-            <ellipse cx="90" cy="83" rx="12" ry="6.5" fill="#eda95f" />
-            <path d="M95 79 v4 M100 80 v4" stroke="#d98e46" stroke-width="1.8" stroke-linecap="round" />
-          </g>
-          <g class="cat-head">
-            <path d="M70 31 L66 11 L86 20 Z" fill="#eda95f" stroke="#eda95f" stroke-width="4" stroke-linejoin="round" />
-            <path d="M102 20 L107 9 L114 27 Z" fill="#eda95f" stroke="#eda95f" stroke-width="4" stroke-linejoin="round" />
-            <path d="M72 27 L70 17 L81 21 Z" fill="#f2a7a7" />
-            <path d="M104 21 L107 14 L111 25 Z" fill="#f2a7a7" />
-            <circle cx="89" cy="45" r="25" fill="#eda95f" />
-            <path d="M80 24 q3 4 7 4 M89 22 q3 4 7 4" stroke="#d98e46" stroke-width="3" stroke-linecap="round" />
-            <ellipse cx="89" cy="54" rx="13" ry="9" fill="#f7e3c3" />
-            <ellipse class="cat-eye" cx="80" cy="45" rx="2.4" ry="3.4" fill="#4a3220" />
-            <ellipse class="cat-eye" cx="98" cy="45" rx="2.4" ry="3.4" fill="#4a3220" />
-            <path class="cat-eye-closed" d="M74.5 45 q5.5 4.5 11 0" stroke="#4a3220" stroke-width="2.2" stroke-linecap="round" />
-            <path class="cat-eye-closed" d="M92.5 45 q5.5 4.5 11 0" stroke="#4a3220" stroke-width="2.2" stroke-linecap="round" />
-            <ellipse cx="89" cy="52" rx="3.2" ry="2.3" fill="#e88a8a" />
-            <path d="M89 54 q-1 3 -4.5 3 M89 54 q1 3 4.5 3" stroke="#4a3220" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M64 50 h-9 M65 56 l-8 2 M114 50 h9 M113 56 l8 2" stroke="#d9b98c" stroke-width="1.6" stroke-linecap="round" />
-          </g>
-        </g>
-      </svg>
-    </div>
 
     <dialog class="lightbox" id="lightbox" aria-label="Watch work piece">
       <video id="lbVideo" controls playsinline></video>
