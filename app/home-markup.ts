@@ -11,7 +11,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
         <a class="wordmark" href="#top" aria-label="Cal1star Editing, home"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="" /><span>cal1star editing</span></a>
         <nav class="links" aria-label="Site">
           <a class="roll" href="#top" data-popup="Home" data-popup-pos="bottom">home</a>
-          <a class="roll" href="#about" data-popup="About me" data-popup-pos="bottom">about</a>
+          <a class="roll" href="/about" data-popup="About me" data-popup-pos="bottom">about</a>
           <a class="roll" href="#work" data-popup="Pick a record" data-popup-pos="bottom">work</a>
           <a class="roll" href="#contact" data-popup="Say hi" data-popup-pos="bottom">contact</a>
         </nav>
@@ -23,7 +23,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
       <div class="hero">
         <div class="wrap">
           <h1>cal1star editing</h1>
-          <p class="bio">calista suherman, 21, is a video editor (<a href="#about">140k+</a>), based in san francisco.</p>
+          <p class="bio">calista suherman, 21, is a video editor (<a href="/about">140k+</a>), based in san francisco.</p>
           <div class="index">
             <a class="row"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
             <a class="row"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
@@ -210,36 +210,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
             </div>
             <div class="work-grid" id="workGallery"></div>
             <p class="work-note" data-reveal>hover a frame to preview &middot; click to watch</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section id="about">
-        <div class="wrap">
-          <p class="label" data-reveal>about</p>
-          <div class="about-grid">
-            <div>
-              <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet.</p>
-              <ul class="labels" data-reveal style="--reveal-delay: .16s">
-                <li>Content Creator</li>
-                <li>World Traveler</li>
-                <li>Woman of God</li>
-                <li>Coffee Connoisseur</li>
-                <li>Gen Z (21 Y/O)</li>
-                <li>Fashion Lover</li>
-              </ul>
-            </div>
-            <div class="about-photo">
-              <div class="stack-zone">
-                <span class="stack-shadow" aria-hidden="true"></span>
-                <button class="stack" id="photoStack" type="button" aria-label="Flip through Calista photos" data-popup="Click to flip">
-                  <span class="stack-card"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut2" alt="Calista holding a CapCut sign inside the big frame at the CapCut World event" draggable="false" /></span>
-                  <span class="stack-card" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut1" alt="" draggable="false" /></span>
-                  <span class="stack-card" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="capcut3" alt="" draggable="false" /></span>
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
