@@ -221,7 +221,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <div class="about-grid">
             <div>
               <p class="meta" data-reveal>get to know me</p>
-              <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet. i make the edits first, then i teach them: every effect i post comes with a tutorial or a template, so you can learn the exact steps behind it. editing made easy is the whole idea.</p>
+              <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet.</p>
               <ul class="labels" data-reveal style="--reveal-delay: .16s">
                 <li>Content Creator</li>
                 <li>World Traveler</li>
