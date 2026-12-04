@@ -399,7 +399,7 @@
 @media (max-width: 560px) {
 .c1s footer { padding-bottom: 150px; }
 }
-.c1s .foot-logo { width: 300px; max-width: 70vw; height: auto; margin: 4px auto 24px; }
+.c1s .foot-logo { width: 150px; max-width: 60vw; height: auto; margin: 4px 0 18px; }
 .c1s .foot-row { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
 .c1s .foot-row a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .c1s .foot-verse { text-align: center; font-size: 12px; color: #9a9a9a; margin: 20px 0 0; }

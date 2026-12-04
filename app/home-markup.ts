@@ -8,7 +8,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
     <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
     <header class="nav">
       <div class="wrap nav-inner">
-        <a class="wordmark" href="#top" aria-label="Cal1star Editing, home" data-popup="Back to top" data-popup-pos="bottom"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="" /><span>cal1star editing</span></a>
+        <a class="wordmark" href="#top" aria-label="Cal1star Editing, home"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="" /><span>cal1star editing</span></a>
         <nav class="links" aria-label="Site">
           <a class="roll" href="#top" data-popup="Home" data-popup-pos="bottom">home</a>
           <a class="roll" href="#about" data-popup="About me" data-popup-pos="bottom">about</a>
