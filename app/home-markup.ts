@@ -178,22 +178,22 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
             <div class="vinyls">
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="video-editing" aria-label="Explore Video Editing" data-popup="Click to explore" data-reveal>
-                  <span class="disc-wrap"><span class="disc"><span class="vlabel">video editing</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">video editing</span></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
+                  <span class="sleeve"></span>
                 </button>
                 <div class="vcount">20 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="videography" aria-label="Explore Videography" data-popup="Click to explore" data-reveal style="--reveal-delay: .1s">
-                  <span class="disc-wrap"><span class="disc"><span class="vlabel">videography</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">videography</span></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
+                  <span class="sleeve"></span>
                 </button>
                 <div class="vcount">14 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="partnerships" aria-label="Explore Partnerships" data-popup="Click to explore" data-reveal style="--reveal-delay: .2s">
-                  <span class="disc-wrap"><span class="disc"><span class="vlabel">partnerships</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">partnerships</span></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
+                  <span class="sleeve"></span>
                 </button>
                 <div class="vcount">4 videos</div>
               </div>
