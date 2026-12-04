@@ -190,7 +190,7 @@ function initHome() {
           { rotate: 7, tx: 12, ty: 0 }
         ];
         var stack = document.getElementById("photoStack");
-        var stackCards = Array.prototype.slice.call(stack.querySelectorAll(".stack-card"));
+        var stackCards = stack ? Array.prototype.slice.call(stack.querySelectorAll(".stack-card")) : [];
         var order = stackCards.map(function (_, i) { return i; });
         function renderStack() {
           order.forEach(function (photoIdx, slot) {
@@ -201,11 +201,13 @@ function initHome() {
             if (slot === 0) { card.removeAttribute("aria-hidden"); } else { card.setAttribute("aria-hidden", "true"); }
           });
         }
-        renderStack();
-        stack.addEventListener("click", function () {
-          order.push(order.shift());
+        if (stack) {
           renderStack();
-        });
+          stack.addEventListener("click", function () {
+            order.push(order.shift());
+            renderStack();
+          });
+        }
 
         /* ---------- photo stack parallax: wrapper only, flip untouched ----------
            The drift is written straight to the transform of .stack-zone
