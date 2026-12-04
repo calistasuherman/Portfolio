@@ -220,7 +220,6 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <p class="label" data-reveal>about</p>
           <div class="about-grid">
             <div>
-              <p class="meta" data-reveal>get to know me</p>
               <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet.</p>
               <ul class="labels" data-reveal style="--reveal-delay: .16s">
                 <li>Content Creator</li>
