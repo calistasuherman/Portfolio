@@ -25,8 +25,8 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <h1>cal1star editing</h1>
           <p class="bio">calista suherman, 21, is a video editor (<a href="#about">140k+</a>), based in san francisco.</p>
           <div class="index">
-            <a class="row" href="#contact"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
-            <a class="row" href="#contact"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
+            <a class="row"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
+            <a class="row"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
             <a class="row"><span class="num">[03]</span><span class="rowtitle roll">1:1 editing support</span><span class="rowsub">coming soon</span></a>
           </div>
         </div>
@@ -178,22 +178,22 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
             <div class="vinyls">
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="video-editing" aria-label="Explore Video Editing" data-popup="Click to explore" data-reveal>
-                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
-                  <span class="sleeve"></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vlabel"></span><span class="vhole"></span></span></span>
+                  <span class="sleeve"><span class="stitle">video editing</span></span>
                 </button>
                 <div class="vcount">20 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="videography" aria-label="Explore Videography" data-popup="Click to explore" data-reveal style="--reveal-delay: .1s">
-                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
-                  <span class="sleeve"></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vlabel"></span><span class="vhole"></span></span></span>
+                  <span class="sleeve"><span class="stitle">videography</span></span>
                 </button>
                 <div class="vcount">14 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="partnerships" aria-label="Explore Partnerships" data-popup="Click to explore" data-reveal style="--reveal-delay: .2s">
-                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
-                  <span class="sleeve"></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vlabel"></span><span class="vhole"></span></span></span>
+                  <span class="sleeve"><span class="stitle">partnerships</span></span>
                 </button>
                 <div class="vcount">4 videos</div>
               </div>
