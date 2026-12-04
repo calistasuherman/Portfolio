@@ -233,7 +233,7 @@ function initHome() {
         (function initStackParallax() {
           if (!window.matchMedia("(pointer: fine)").matches) { return; }
           if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-          var zone = stack.closest(".stack-zone");
+          var zone = stack ? stack.closest(".stack-zone") : null;
           var about = document.getElementById("about");
           if (!zone || !about) { return; }
           var shadow = zone.querySelector(".stack-shadow");
