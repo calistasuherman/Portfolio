@@ -25,8 +25,8 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <h1>cal1star editing</h1>
           <p class="bio">calista suherman, 21, is a video editor (<a href="#about">140k+</a>), based in san francisco.</p>
           <div class="index">
-            <a class="row" href="#contact"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
-            <a class="row" href="#contact"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
+            <a class="row"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
+            <a class="row"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
             <a class="row"><span class="num">[03]</span><span class="rowtitle roll">1:1 editing support</span><span class="rowsub">coming soon</span></a>
           </div>
         </div>
