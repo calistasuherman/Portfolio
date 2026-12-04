@@ -27,7 +27,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <div class="index">
             <a class="row" href="#contact"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
             <a class="row" href="#contact"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
-            <a class="row" href="#guide"><span class="num">[03]</span><span class="rowtitle roll">1:1 editing support</span><span class="rowsub">coming soon</span></a>
+            <a class="row"><span class="num">[03]</span><span class="rowtitle roll">1:1 editing support</span><span class="rowsub">coming soon</span></a>
           </div>
         </div>
         <!-- Video wall: two rows of her own videos drifting in opposite
@@ -178,22 +178,22 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
             <div class="vinyls">
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="video-editing" aria-label="Explore Video Editing" data-popup="Click to explore" data-reveal>
-                  <span class="disc-wrap"><span class="disc"><span class="vlabel">video editing</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">video editing</span></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
+                  <span class="sleeve"></span>
                 </button>
                 <div class="vcount">20 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="videography" aria-label="Explore Videography" data-popup="Click to explore" data-reveal style="--reveal-delay: .1s">
-                  <span class="disc-wrap"><span class="disc"><span class="vlabel">videography</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">videography</span></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
+                  <span class="sleeve"></span>
                 </button>
                 <div class="vcount">14 videos</div>
               </div>
               <div class="vinyl-item">
                 <button class="vinyl record" type="button" data-cat="partnerships" aria-label="Explore Partnerships" data-popup="Click to explore" data-reveal style="--reveal-delay: .2s">
-                  <span class="disc-wrap"><span class="disc"><span class="vlabel">partnerships</span><span class="vhole"></span></span></span>
-                  <span class="sleeve"><span class="stitle">partnerships</span></span>
+                  <span class="disc-wrap"><span class="disc"><span class="vhole"></span></span></span>
+                  <span class="sleeve"></span>
                 </button>
                 <div class="vcount">4 videos</div>
               </div>
@@ -221,7 +221,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
           <div class="about-grid">
             <div>
               <p class="meta" data-reveal>get to know me</p>
-              <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet. i make the edits first, then i teach them: every effect i post comes with a tutorial or a template, so you can learn the exact steps behind it. editing made easy is the whole idea.</p>
+              <p class="about-copy" data-reveal style="--reveal-delay: .08s">hi! i&rsquo;m calista, your friendly neighborhood video editor, and i&rsquo;m thrilled you&rsquo;ve found your way to my corner of the internet.</p>
               <ul class="labels" data-reveal style="--reveal-delay: .16s">
                 <li>Content Creator</li>
                 <li>World Traveler</li>
