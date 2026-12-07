@@ -1,5 +1,9 @@
 "use client";
+import { Reveal } from "../components/Reveal";
 
+/* Site-wide fade: the headline and the details column fade in on load
+   with the same 1.15s timing as the rest of the site. The background
+   photo and gradient stay put; only the content fades. */
 export default function ContactPage() {
   return (
     <main className="relative min-h-screen overflow-x-clip" style={{ background: "#080205" }}>
@@ -31,6 +35,7 @@ export default function ContactPage() {
         }}
       >
         {/* Headline */}
+        <Reveal style={{ flexShrink: 0 }}>
         <h1 className="contact-headline" style={{
           fontFamily: "BillaMount, cursive",
           fontSize: "clamp(3.8rem, 11vw, 10.5rem)",
@@ -43,8 +48,10 @@ export default function ContactPage() {
         }}>
           Let&apos;s create<br />something!
         </h1>
+        </Reveal>
 
         {/* Right column — contact details */}
+        <Reveal delay={120} style={{ flexShrink: 0, alignSelf: "center" }}>
         <div className="contact-col-right" style={{
           display: "flex",
           flexDirection: "column",
@@ -150,8 +157,10 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
+      <Reveal delay={200}>
       <footer
         className="section-content relative py-8 text-center"
         style={{ zIndex: 2, borderTop: "1px solid rgba(139,0,0,0.15)" }}
@@ -160,6 +169,7 @@ export default function ContactPage() {
           @2026 CAL1STAR EDITING.&nbsp;&nbsp;PSALM 46:5
         </p>
       </footer>
+      </Reveal>
     </main>
   );
 }

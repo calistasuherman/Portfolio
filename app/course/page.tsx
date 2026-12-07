@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { Reveal } from "../components/Reveal";
 import { SONGS, playSong, getAudio, currentTrack } from "../components/GlobalUI";
 
 const label: React.CSSProperties = {
@@ -260,8 +261,14 @@ export default function CoursePage() {
       >
         <SongVinyl />
 
+        {/* Site-wide fade: the hero pieces fade in on load piece by
+            piece, same 1.15s timing as the rest of the site. The corner
+            vinyl and the background stay put; only the content fades. */}
         <div style={{ flex: 1, minWidth: 0, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "clamp(1.75rem, 4.5vh, 2.75rem)" }}>
+          <Reveal>
           <p style={{ ...label, margin: 0, lineHeight: 0 }}><img src="/course/label-course.svg" alt="A beginner course by @cal1star" style={{ display: "block", height: "0.58rem", width: "auto" }} /></p>
+          </Reveal>
+          <Reveal delay={100}>
           <h1 style={{
             fontWeight: "normal", color: "#f5f0f0", margin: 0,
             lineHeight: 1,
@@ -270,6 +277,8 @@ export default function CoursePage() {
             {/* Lettering is fixed artwork (EDITING wordmark from the CAL1STAR logo + Helvetica Bold/Light; the Helvetica files is licensed, so it is outlined, not served as a webfont), not a webfont: the Coolvetica license doesn't allow web embedding. */}
             <img src="/course/editing-101.svg" alt="Editing 101: made easy" style={{ display: "block", width: "min(21rem, 72vw)", height: "auto", margin: "0 auto" }} />
           </h1>
+          </Reveal>
+          <Reveal delay={180}>
           {/* Intro text is outlined Helvetica Light artwork (licensed font, not served as a webfont); alt carries the text. */}
           <picture style={{ display: "block", margin: "0 auto" }}>
             <source media="(min-width: 700px)" srcSet="/course/intro-desktop.svg" />
@@ -280,6 +289,8 @@ export default function CoursePage() {
               style={{ display: "block", height: "auto", margin: "0 auto" }}
             />
           </picture>
+          </Reveal>
+          <Reveal delay={260}>
           <h2 style={{
             fontFamily: "RelationshipMelodrame, serif",
             fontSize: "clamp(2.3rem, 4vw, 3.3rem)",
@@ -290,10 +301,14 @@ export default function CoursePage() {
           }}>
             <img src="/course/be-first-in-line.png" alt="be first in line!" style={{ display: "block", height: "clamp(1.5rem, 2.6vw, 2.2rem)", width: "auto", margin: "0 auto" }} />
           </h2>
+          </Reveal>
+          <Reveal delay={340} style={{ width: "100%", display: "flex", justifyContent: "center" }}>
           <WaitlistForm center />
+          </Reveal>
         </div>
       </section>
 
+      <Reveal delay={120}>
       <footer
         className="section-content relative py-8 text-center"
         style={{ zIndex: 2, borderTop: "1px solid rgba(139,0,0,0.15)" }}
@@ -302,6 +317,7 @@ export default function CoursePage() {
           @2026 CAL1STAR EDITING.&nbsp;&nbsp;PSALM 46:5
         </p>
       </footer>
+      </Reveal>
     </main>
   );
 }

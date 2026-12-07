@@ -510,7 +510,12 @@ export default function WorkPage() {
   if (!active) {
     return (
       <main className="relative min-h-screen overflow-x-clip">
-        <VinylSection onSelect={setActive} />
+        {/* Site-wide fade: the vinyl picker fades in on load. The wrap
+            sits above the draggable vinyls, so drag, hover and float
+            are untouched. */}
+        <Reveal>
+          <VinylSection onSelect={setActive} />
+        </Reveal>
       </main>
     );
   }
@@ -587,11 +592,13 @@ export default function WorkPage() {
         </section>
       )}
 
+      <Reveal delay={120}>
       <footer className="section-content py-8 text-center" style={{ borderTop: "1px solid rgba(139,0,0,0.2)" }}>
         <p className="font-inter text-text-muted opacity-40" style={{ fontSize: "0.65rem", letterSpacing: "0.18em" }}>
           @2026 CAL1STAR EDITING.&nbsp;&nbsp;PSALM 46:5
         </p>
       </footer>
+      </Reveal>
     </main>
   );
 }
