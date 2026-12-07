@@ -81,10 +81,11 @@ function initWaitlist() {
            Pairs with the reveal CSS in home.css and the gate script in
            page.tsx that adds html.reveal-on. If that class is missing (no
            IntersectionObserver, or reduced motion) this setup clears the
-           fallback timer and leaves every element simply visible. Elements
-           already inside the viewport get .is-instant and just show, with
-           no slide and no flash; everything below is observed and revealed
-           the first time it enters, then unobserved so it never replays. */
+           fallback timer and leaves every element simply visible. Every
+           element is observed, including the ones already in view: those
+           fire straight away and fade in on load with their stagger
+           delays, and the rest reveal the first time they scroll into
+           view, then are unobserved so they never replay. */
         (function initScrollReveals() {
           if (window.__revealFallback) { clearTimeout(window.__revealFallback); window.__revealFallback = null; }
           if (!document.documentElement.classList.contains("reveal-on")) { return; }
@@ -94,7 +95,6 @@ function initWaitlist() {
             els.forEach(function (el) { el.classList.add("is-visible", "is-instant"); });
             return;
           }
-          var vh = window.innerHeight || document.documentElement.clientHeight || 0;
           var revealIO = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
               if (en.isIntersecting) {
@@ -103,14 +103,7 @@ function initWaitlist() {
               }
             });
           }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-          els.forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.top < vh && r.bottom > 0) {
-              el.classList.add("is-visible", "is-instant");
-              return;
-            }
-            revealIO.observe(el);
-          });
+          els.forEach(function (el) { revealIO.observe(el); });
         })();
 
 }
