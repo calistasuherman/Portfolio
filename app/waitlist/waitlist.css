@@ -10,3 +10,7 @@
 .c1s-waitlist main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .c1s-waitlist .course { flex: 1 0 auto; display: flex; align-items: center; }
 .c1s-waitlist .course .wrap { width: 100%; }
+
+/* Waitlist only: the Editing 101 title art and the Be first in line art
+   ship as near white artwork, so render both solid black on this page. */
+.c1s-waitlist .course-logo, .c1s-waitlist .first-line-img { filter: brightness(0); }
