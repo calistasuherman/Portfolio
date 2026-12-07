@@ -241,15 +241,33 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
 
     </main>
 
-    <!-- FOOTER / CONTACT -->
+    <!-- FOOTER / CONTACT: the fuller block from the waitlist page,
+         logo, lets work together line, waitlist and shop buttons and the
+         page links, replacing the slim footer that was here before. -->
     <footer id="contact">
       <div class="wrap">
-        <img class="foot-logo" data-reveal src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cal" alt="Cal1star Editing" />
-        <div class="foot-row" data-reveal style="--reveal-delay: .08s">
-          <span>lets work together: <a href="mailto:cal1starpartnerships@gmail.com">cal1starpartnerships@gmail.com</a></span>
-          <span><a href="https://www.instagram.com/cal1star" target="_blank" rel="noopener">instagram @cal1star</a></span>
+        <div class="foot-grid">
+          <div data-reveal>
+            <img class="foot-logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cal" alt="Cal1star Editing" />
+            <p class="tagline">Let’s work together!<br /><a href="mailto:cal1starpartnerships@gmail.com">cal1starpartnerships@gmail.com</a></p>
+            <p class="foot-email">For tutorials or just to say hi, find me on Instagram at @cal1star</p>
+            <div class="btn-row" style="margin-top: 26px;">
+              <a class="btn btn-light" href="#course">Join the waitlist</a>
+              <a class="btn btn-outline" href="https://cal1starediting.gumroad.com" target="_blank" rel="noopener">Shop my templates</a>
+            </div>
+          </div>
+          <div class="foot-side" data-reveal style="--reveal-delay: .1s">
+            <ul class="foot-links">
+              <li><a href="#top">Home</a></li>
+              <li><a href="/about">About</a></li>
+              <li><a href="#work">My Work</a></li>
+            </ul>
+          </div>
         </div>
-        <p class="foot-verse" data-reveal style="--reveal-delay: .14s">&copy; 2026 cal1star editing &middot; psalm 46:5</p>
+        <div class="foot-bottom" data-reveal style="--reveal-delay: .15s">
+          <span>&copy; 2026 CAL1STAR Editing</span>
+          <span>Psalm 46:5</span>
+        </div>
       </div>
     </footer>
 
