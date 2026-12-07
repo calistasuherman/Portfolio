@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Pinyon_Script, Instrument_Serif, Playfair_Display, Bebas_Neue } from "next/font/google";
 import "./globals.css";
 import GlobalUI from "./components/GlobalUI";
+import SiteLoader from "./components/SiteLoader";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -59,6 +60,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${pinyon.variable} ${instrumentSerif.variable} ${playfair.variable} ${bebas.variable} bg-bg text-text-primary antialiased`}>
+        <SiteLoader />
         <GlobalUI />
         {children}
       </body>
