@@ -143,10 +143,11 @@ function initAbout() {
            html.reveal-on. If that class is missing (no
            IntersectionObserver, or reduced motion) this setup clears
            the fallback timer and leaves every element simply visible.
-           Elements already inside the viewport when this runs get
-           .is-instant and just show, with no slide and no flash;
-           everything below is observed and revealed the first time it
-           enters, then unobserved so it never replays. Only transform
+           Elements already inside the viewport when this runs are
+           marked visible right away too, so the top of the page fades
+           in on load with its stagger delays, the way the waitlist
+           page does; everything below is observed and revealed the
+           first time it enters, then unobserved so it never replays. Only transform
            and opacity are animated (by the CSS animation), so
            scrolling stays smooth. The work detail head and note sit
            inside the hidden detail view: they report a zero rect here,
@@ -202,7 +203,7 @@ function initAbout() {
           els.forEach(function (el) {
             var r = el.getBoundingClientRect();
             if (r.top < vh && r.bottom > 0) {
-              el.classList.add("is-visible", "is-instant");
+              el.classList.add("is-visible");
               return;
             }
             revealIO.observe(el);
