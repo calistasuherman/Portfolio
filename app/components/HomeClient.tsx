@@ -676,6 +676,57 @@ function initHome() {
           });
         })();
 
+        /* ---------- toolkit: drag the logos anywhere on screen ----------
+           Each .tool keeps its layout slot and is moved with a translate,
+           so it can be pulled anywhere in the viewport and stays where it
+           is dropped. Pointer events cover mouse and touch, and the move
+           is clamped so a logo can never be lost off the edge of the
+           screen. */
+        (function initToolkitDrag() {
+          var tools = Array.prototype.slice.call(document.querySelectorAll(".toolkit .tool"));
+          if (!tools.length) { return; }
+          tools.forEach(function (tool) {
+            var img = tool.querySelector("img");
+            if (img) { img.draggable = false; }
+            var dx = 0, dy = 0, startX = 0, startY = 0, baseX = 0, baseY = 0, dragging = false;
+            function apply() {
+              tool.style.transform = "translate(" + dx + "px, " + dy + "px)";
+              var r = tool.getBoundingClientRect();
+              var cx = 0, cy = 0;
+              if (r.left < 0) { cx = -r.left; }
+              if (r.right > window.innerWidth) { cx = window.innerWidth - r.right; }
+              if (r.top < 0) { cy = -r.top; }
+              if (r.bottom > window.innerHeight) { cy = window.innerHeight - r.bottom; }
+              if (cx || cy) {
+                dx += cx; dy += cy;
+                tool.style.transform = "translate(" + dx + "px, " + dy + "px)";
+              }
+            }
+            tool.addEventListener("pointerdown", function (e) {
+              dragging = true;
+              startX = e.clientX; startY = e.clientY;
+              baseX = dx; baseY = dy;
+              tool.classList.add("is-dragging");
+              try { tool.setPointerCapture(e.pointerId); } catch (err) {}
+              e.preventDefault();
+            });
+            tool.addEventListener("pointermove", function (e) {
+              if (!dragging) { return; }
+              dx = baseX + (e.clientX - startX);
+              dy = baseY + (e.clientY - startY);
+              apply();
+            });
+            function endDrag() {
+              if (!dragging) { return; }
+              dragging = false;
+              tool.classList.remove("is-dragging");
+            }
+            tool.addEventListener("pointerup", endDrag);
+            tool.addEventListener("pointercancel", endDrag);
+            tool.addEventListener("dragstart", function (e) { e.preventDefault(); });
+          });
+        })();
+
         /* ---------- custom cursor (restored) ---------- */
         (function initCursor() {
           var fine = window.matchMedia("(pointer: fine)").matches;
