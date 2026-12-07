@@ -4,7 +4,15 @@ import { useEffect, useRef, useState } from "react";
 export function useReveal(threshold = 0.12) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(false);
   useEffect(() => {
+    /* Reduced motion: show at once, no fade. The data-reveal pages do
+       the same via the gate script; this is the React equivalent. */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReduced(true);
+      setVisible(true);
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
@@ -14,34 +22,42 @@ export function useReveal(threshold = 0.12) {
     obs.observe(el);
     return () => obs.disconnect();
   }, [threshold]);
-  return { ref, visible };
+  return { ref, visible, reduced };
 }
 
 export function Reveal({
   children,
   className = "",
+  style,
   direction = "up",
   delay = 0,
 }: {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   direction?: "up" | "left" | "right";
   delay?: number;
 }) {
-  const { ref, visible } = useReveal();
+  const { ref, visible, reduced } = useReveal();
   const translateMap = {
-    up: "translateY(36px)",
-    left: "translateX(-36px)",
-    right: "translateX(36px)",
+    up: "translateY(26px)",
+    left: "translateX(-26px)",
+    right: "translateX(26px)",
   };
+  /* Site-wide reveal timing, matching the waitlist exactly: 1.15s,
+     the same ease, a 26px rise, stagger via delay. */
+  const transition = reduced
+    ? "none"
+    : `opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
   return (
     <div
       ref={ref}
       className={className}
       style={{
+        ...style,
         opacity: visible ? 1 : 0,
         transform: visible ? "translate(0,0)" : translateMap[direction],
-        transition: `opacity 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
+        transition,
       }}
     >
       {children}
