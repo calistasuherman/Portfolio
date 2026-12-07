@@ -6,7 +6,7 @@
 
 export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
     <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-    <header class="nav">
+    <header class="nav" data-reveal>
       <div class="wrap nav-inner">
         <a class="wordmark" href="#top" aria-label="Cal1star Editing, home"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="ce" alt="" /><span>cal1star editing</span></a>
         <nav class="links" aria-label="Site">
@@ -22,9 +22,9 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
       <!-- HERO -->
       <div class="hero">
         <div class="wrap">
-          <h1>cal1star editing</h1>
-          <p class="bio">calista suherman, 21, is a video editor (<a href="/about">140k+</a>), based in san francisco.</p>
-          <div class="index">
+          <h1 data-reveal style="--reveal-delay: .05s">cal1star editing</h1>
+          <p class="bio" data-reveal style="--reveal-delay: .11s">calista suherman, 21, is a video editor (<a href="/about">140k+</a>), based in san francisco.</p>
+          <div class="index" data-reveal style="--reveal-delay: .17s">
             <a class="row"><span class="num">[01]</span><span class="rowtitle roll">brand partnerships</span><span class="rowsub">reels &amp; sponsored content</span></a>
             <a class="row"><span class="num">[02]</span><span class="rowtitle roll">freelance editing</span><span class="rowsub">editing for creators &amp; brands</span></a>
             <a class="row"><span class="num">[03]</span><span class="rowtitle roll">1:1 editing support</span><span class="rowsub">coming soon</span></a>
@@ -34,7 +34,7 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
              directions, each row's set duplicated once for the seamless
              loop, streaming from the site's media address and lazy
              attached by HomeClient like the work galleries. -->
-        <div class="hero-video-wall" aria-hidden="true">
+        <div class="hero-video-wall" aria-hidden="true" data-reveal style="--reveal-delay: .23s">
           <div class="hero-row hero-row--right">
             <div class="hero-row-track">
               <div class="hero-row-set">
@@ -249,10 +249,9 @@ export const HOME_HTML = `<div class="cursor-dot" id="cursorDot" aria-hidden="tr
         <div class="foot-grid">
           <div data-reveal>
             <img class="foot-logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" data-asset="cal" alt="Cal1star Editing" />
-            <p class="tagline">Let’s work together!<br /><a href="mailto:cal1starpartnerships@gmail.com">cal1starpartnerships@gmail.com</a></p>
+            <p class="tagline">Let’s work together.<br /><a href="mailto:cal1starpartnerships@gmail.com">cal1starpartnerships@gmail.com</a></p>
             <p class="foot-email">For tutorials or just to say hi, find me on Instagram at @cal1star</p>
             <div class="btn-row" style="margin-top: 26px;">
-              <a class="btn btn-light" href="#course">Join the waitlist</a>
               <a class="btn btn-outline" href="https://cal1starediting.gumroad.com" target="_blank" rel="noopener">Shop my templates</a>
             </div>
           </div>
