@@ -375,6 +375,9 @@
 .c1s .toolkit b { font-weight: 500; }
 .c1s .toolkit .tool { display: inline-flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; }
 .c1s .toolkit .tool img { height: 42px; width: auto; max-width: 84px; object-fit: contain; display: block; }
+.c1s .toolkit .tool { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; position: relative; }
+.c1s .toolkit .tool.is-dragging { cursor: grabbing; z-index: 60; }
+.c1s .toolkit .tool img { -webkit-user-drag: none; }
 
 /* Guide and waitlist */
 .c1s .guide-title { font-size: 64px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
