@@ -10,7 +10,9 @@ import { CAL1STAR_LOGO } from "../home-assets";
    during in site navigation. While it is up, the scroll reveal
    animations are held at their first frame (html.loader-active), so
    the page fades in as the loader fades out instead of playing
-   unseen behind it. A CSS fallback fades the screen away at 4s even
+   unseen behind it. The class starts on the html element in the
+   root layout markup itself, so the hold applies from the very
+   first frame, before any page script can start a reveal early. A CSS fallback fades the screen away at 4s even
    if the script never runs. */
 
 const WORD = "loading...";
@@ -49,10 +51,17 @@ export default function SiteLoader() {
     const loadMs = reduced ? 500 : LOAD_MS;
     const leaveTimer = window.setTimeout(() => setLeaving(true), loadMs);
     const goneTimer = window.setTimeout(() => setGone(true), loadMs + FADE_MS);
+    /* Safety net: whatever happens above, the hold on the page
+       reveals must never outlive the loader by more than a moment. */
+    const safetyTimer = window.setTimeout(() => {
+      document.documentElement.classList.remove("loader-active");
+      document.body.style.overflow = "";
+    }, loadMs + FADE_MS + 2000);
     return () => {
       window.clearTimeout(timer);
       window.clearTimeout(leaveTimer);
       window.clearTimeout(goneTimer);
+      window.clearTimeout(safetyTimer);
       document.documentElement.classList.remove("loader-active");
       document.body.style.overflow = "";
     };
