@@ -88,7 +88,7 @@ export default function SiteLoader() {
         .site-loader-caret { display: inline-block; width: 8px; height: 14px; margin-left: 3px; background: #6f6f6f; vertical-align: -2px; animation: siteLoaderBlink 0.8s steps(1) infinite; }
         @keyframes siteLoaderBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
         @keyframes siteLoaderFallback { to { opacity: 0; visibility: hidden; } }
-        html.loader-active [data-reveal] { animation-play-state: paused !important; }
+        html.loader-active [data-reveal] { animation-play-state: paused !important; transition: none !important; }
       `}</style>
       <img className="site-loader-logo" src={CAL1STAR_LOGO} alt="" />
       <p className="site-loader-text">

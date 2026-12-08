@@ -19,7 +19,7 @@ export function useReveal(threshold = 0.12) {
     let mo: MutationObserver | undefined;
     const start = () => {
       obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) { setVisible(true); obs?.disconnect(); } },
+        (entries) => { entries.forEach((entry) => setVisible(entry.isIntersecting)); },
         { threshold }
       );
       obs.observe(el);

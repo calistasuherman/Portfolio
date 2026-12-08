@@ -605,20 +605,20 @@ function initHome() {
           });
         })();
 
-        /* ---------- scroll reveals: slide in on scroll, once each ----------
+        /* ---------- scroll reveals: fade in and out with the scroll ----------
            Pairs with the reveal CSS and the small head script that adds
            html.reveal-on. If that class is missing (no
            IntersectionObserver, or reduced motion) this setup clears
            the fallback timer and leaves every element simply visible.
-           Elements already inside the viewport when this runs are
-           marked visible right away too, so the top of the page fades
-           in on load with its stagger delays, the way the waitlist
-           page does; everything below is observed and revealed the
-           first time it enters, then unobserved so it never replays. Only transform
-           and opacity are animated (by the CSS animation), so
-           scrolling stays smooth. The work detail head and note sit
-           inside the hidden detail view: they report a zero rect here,
-           are observed, and reveal when a vinyl click shows them. */
+           Every element is observed, including the ones already in
+           view, which fire straight away so the top of the page fades
+           in on load with its stagger delays. Elements keep toggling
+           as they move in and out of view, fading in on the way in
+           and back out on the way out, in both scroll directions.
+           Only transform and opacity are animated, so scrolling stays
+           smooth. The work detail head and note sit inside the hidden
+           detail view: they report a zero rect here, are observed,
+           and reveal when a vinyl click shows them. */
         (function initScrollReveals() {
           if (window.__revealFallback) { clearTimeout(window.__revealFallback); window.__revealFallback = null; }
           if (!document.documentElement.classList.contains("reveal-on")) { return; }
@@ -636,19 +636,20 @@ function initHome() {
              and queueing a slide up animation that can only sit frozen
              (animations are paused while gliding) until the landing,
              when they would all fire at once. Instead, elements the
-             glide crosses are collected and revealed in one batch the
-             moment the glide ends or is cancelled (the glide removes
+             glide crosses are collected with the state they should
+             end in and applied in one batch the moment the glide ends
+             or is cancelled (the glide removes
              .glide-active from the root element in both cases, which
              the MutationObserver below watches for). Ordinary scrolling
              never sets .glide-active, so reveals behave exactly as
              before outside a glide. */
           var canDeferReveals = "MutationObserver" in window;
-          var glidePending = [];
+          var glidePending = new Map();
           function flushGlidePending() {
-            if (!glidePending.length) { return; }
+            if (!glidePending.size) { return; }
             var batch = glidePending;
-            glidePending = [];
-            batch.forEach(function (el) { el.classList.add("is-visible"); });
+            glidePending = new Map();
+            batch.forEach(function (want, el) { el.classList.toggle("is-visible", want); });
           }
           if (canDeferReveals) {
             new MutationObserver(function () {
@@ -657,24 +658,14 @@ function initHome() {
           }
           var revealIO = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
-              if (en.isIntersecting) {
-                revealIO.unobserve(en.target);
-                if (canDeferReveals && document.documentElement.classList.contains("glide-active")) {
-                  if (glidePending.indexOf(en.target) === -1) { glidePending.push(en.target); }
-                } else {
-                  en.target.classList.add("is-visible");
-                }
+              if (canDeferReveals && document.documentElement.classList.contains("glide-active")) {
+                glidePending.set(en.target, en.isIntersecting);
+              } else {
+                en.target.classList.toggle("is-visible", en.isIntersecting);
               }
             });
           }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-          els.forEach(function (el) {
-            var r = el.getBoundingClientRect();
-            if (r.top < vh && r.bottom > 0) {
-              el.classList.add("is-visible");
-              return;
-            }
-            revealIO.observe(el);
-          });
+          els.forEach(function (el) { revealIO.observe(el); });
         })();
 
         /* ---------- toolkit: drag the logos anywhere on screen ----------
