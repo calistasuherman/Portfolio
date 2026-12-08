@@ -85,7 +85,9 @@ function initWaitlist() {
            element is observed, including the ones already in view: those
            fire straight away and fade in on load with their stagger
            delays, and the rest reveal the first time they scroll into
-           view, then are unobserved so they never replay. */
+           view, and every element keeps toggling as it moves in and
+           out of view, fading in on the way in and back out on the
+           way out, in both scroll directions. */
         (function initScrollReveals() {
           if (window.__revealFallback) { clearTimeout(window.__revealFallback); window.__revealFallback = null; }
           if (!document.documentElement.classList.contains("reveal-on")) { return; }
@@ -97,10 +99,7 @@ function initWaitlist() {
           }
           var revealIO = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
-              if (en.isIntersecting) {
-                en.target.classList.add("is-visible");
-                revealIO.unobserve(en.target);
-              }
+              en.target.classList.toggle("is-visible", en.isIntersecting);
             });
           }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
           els.forEach(function (el) { revealIO.observe(el); });
